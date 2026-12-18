@@ -13,6 +13,8 @@ from datetime import datetime
 from pathlib import Path
 
 API = "https://api.cloudflare.ravensburgerplay.com/hydraproxy/api/v2"
+DUELS = "https://duels.ink/api/stats/meta"  # meta online do simulador duels.ink (público, sem token)
+FORTALEZA = (-3.7319, -38.5267)
 GAME = "disney-lorcana"
 
 # Lojas acompanhadas (id da loja no Play Hub). Para incluir outra, adicione aqui.
@@ -34,7 +36,7 @@ INK = {"amber": "amber", "amethyst": "amethyst", "emerald": "emerald",
 
 
 def get(path):
-    url = API + path
+    url = path if path.startswith("http") else API + path
     for tentativa in range(4):
         try:
             req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (painel-lorcana-fortaleza)"})
@@ -150,8 +152,73 @@ def resumo(ev, loja):
     }
 
 
+def resumo_proximo(ev, loja):
+    item = resumo(ev, loja)
+    item.update({
+        "fim": ev.get("end_datetime"),
+        "capacidade": ev.get("capacity"),
+        "descricao": (ev.get("description") or "").strip()[:600],
+        "inscricoes": ev.get("queue_status"),
+    })
+    return item
+
+
+def detalhes_lojas():
+    """Endereço, contato e foto das lojas (cadastro público no Play Hub)."""
+    try:
+        lat, lng = FORTALEZA
+        res = paginas(f"/game-stores/?game_id=1&latitude={lat}&longitude={lng}&num_miles=25")
+    except Exception as e:  # noqa: BLE001
+        print(f"  lojas: sem detalhes ({e})")
+        return
+    por_id = {r["store"]["id"]: r["store"] for r in res if r.get("store")}
+    for loja in LOJAS:
+        st = por_id.get(loja["id"])
+        if not st:
+            continue
+        loja.update({
+            "endereco": st.get("full_address") or "",
+            "telefone": st.get("preferred_contact_phone") or st.get("phone_number") or "",
+            "email": st.get("preferred_contact_email") or st.get("email") or "",
+            "site": st.get("website") or "",
+            "instagram": st.get("instagram_handle") or "",
+            "foto": st.get("google_places_photo_url") or "",
+            "mesas": st.get("seat_count"),
+            "lat": st.get("latitude"), "lng": st.get("longitude"),
+        })
+
+
+def meta_online():
+    """Duplas de tintas mais jogadas no Core do duels.ink, por era (coleção)."""
+    try:
+        base = get(DUELS + "?queue=core-bo1")
+        eras_api = base["meta"]["eras"]
+        eras = [eras_api["currentEra"]] + list(eras_api.get("pastEras") or [])
+    except Exception as e:  # noqa: BLE001
+        print(f"  duels.ink: indisponível ({e})")
+        return None
+    saida = {"fonte": "duels.ink (Core, melhor de 1)", "eras": []}
+    for era in eras[:4]:
+        try:
+            d = get(f"{DUELS}?queue=core-bo1&era={era['key']}")
+        except Exception as e:  # noqa: BLE001
+            print(f"  duels.ink {era['key']}: {e}")
+            continue
+        pares = d.get("colorPairs") or []
+        total = sum(c.get("games") or 0 for c in pares) or 1
+        top = sorted(pares, key=lambda c: -(c.get("games") or 0))[:8]
+        saida["eras"].append({
+            "key": era["key"], "nome": era.get("name"), "inicio": era.get("startedAt"), "fim": era.get("endedAt"),
+            "partidas": total,
+            "pares": [{"t": sorted(c["colors"]), "uso": round((c.get("games") or 0) / total * 100, 1),
+                       "wr": c.get("winRate")} for c in top],
+        })
+    return saida
+
+
 def main():
     CACHE.mkdir(parents=True, exist_ok=True)
+    detalhes_lojas()
     jogadores, eventos, proximos = {}, [], []
     for loja in LOJAS:
         print(f"== {loja['nome']}")
@@ -180,7 +247,7 @@ def main():
                 eventos.append(item)
                 loja["eventos"] += 1
         for ev in paginas(f"/events/?game_slug={GAME}&store={loja['id']}&display_status=upcoming"):
-            proximos.append(resumo(ev, loja))
+            proximos.append(resumo_proximo(ev, loja))
 
     dados = {
         "atualizado": datetime.now().astimezone().isoformat(timespec="minutes"),
@@ -189,6 +256,7 @@ def main():
         "jogadores": {str(k): v["nome"] for k, v in jogadores.items()},
         "eventos": sorted(eventos, key=lambda e: e["inicio"], reverse=True),
         "proximos": sorted(proximos, key=lambda e: e["inicio"]),
+        "online": meta_online(),
     }
     SAIDA.write_text(json.dumps(dados, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     escrever_participacoes(dados)
