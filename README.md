@@ -25,13 +25,34 @@ As lojas locais não pedem decklist na plataforma, então as tintas vêm de uma 
 2. Preencha `tinta1`, `tinta2` e, se quiser, `arquetipo`. Vale escrever em português
    (Âmbar, Ametista, Esmeralda, Rubi, Safira, Aço) ou em inglês.
 3. Em **Arquivo → Compartilhar → Publicar na Web**, publique a aba como **CSV** e copie o link.
-4. No GitHub, em **Settings → Secrets and variables → Actions → Variables**, crie a variável
+4. No GitHub, em **Settings → Secrets and variables → Actions → Secrets**, crie o segredo
    `TINTAS_CSV_URL` com esse link. A atualização diária passa a baixar a planilha.
 5. Para mostrar o botão "Abrir planilha de registro" no site, coloque o link de edição em
    `const PLANILHA=''` no `index.html`.
 
 Campeonatos novos: depois de cada atualização, as linhas novas aparecem no `participacoes.csv`;
 copie-as para o fim da planilha.
+
+## Login e decks registrados pelos jogadores (Firebase, plano gratuito)
+
+- `firebase-config.js`: configuração do app Web do Firebase. Enquanto estiver `null`, o site
+  funciona sem login.
+- `conta.js`: login com Google, pedido de vínculo ("Sou eu"), aprovação pelo administrador e
+  registro das tintas.
+- As regras de segurança do Firestore ficam só no Console do Firebase (não neste repositório).
+  Elas garantem que cada jogador só altera o próprio deck e que só o administrador aprova vínculos.
+
+Ordem de prioridade das tintas: registro no site, depois a planilha, depois o Play Hub.
+
+## Temporadas do ranking
+
+Cada coleção vai do dia seguinte ao Set Championship anterior até o último Set Championship dela em
+Fortaleza. Quando sair uma coleção nova, acrescente uma linha na lista `SETS` do `index.html`
+(número, nome, data do último Set Championship e coleções válidas no Core). Set Championship vale
+o dobro de pontos no ranking.
+
+O coletor também guarda o meta online do Core no [duels.ink](https://duels.ink/stats) (público, sem token)
+e o endereço e contato das lojas cadastrados no Play Hub.
 
 ## Fonte
 
