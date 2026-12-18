@@ -23,10 +23,15 @@ jobs:
           python-version: "3.12"
 
       - name: Baixar a planilha de tintas
-        env:
-          URL: ${{ vars.TINTAS_CSV_URL }}
-        if: ${{ vars.TINTAS_CSV_URL != '' }}
-        run: curl -fsSL "$URL" -o tintas.csv
+                env:
+          URL: ${{ secrets.TINTAS_CSV_URL }}
+        run: |
+          if [ -n "$URL" ]; then
+            curl -fsSL "$URL" -o tintas.csv
+            echo "Planilha baixada."
+          else
+            echo "Segredo TINTAS_CSV_URL não configurado; mantendo o tintas.csv atual."
+          fi
 
       - name: Coletar campeonatos no Play Hub
         run: python scripts/coleta_fortaleza.py
