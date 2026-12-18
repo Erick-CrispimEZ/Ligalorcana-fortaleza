@@ -23,7 +23,7 @@ jobs:
           python-version: "3.12"
 
       - name: Baixar a planilha de tintas
-                env:
+        env:
           URL: ${{ secrets.TINTAS_CSV_URL }}
         run: |
           if [ -n "$URL" ]; then
