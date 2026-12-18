@@ -1,0 +1,44 @@
+name: Atualizar dados
+
+on:
+  schedule:
+    - cron: "0 6 * * *"   # todo dia às 03h de Fortaleza (06h UTC)
+  workflow_dispatch:       # botão "Run workflow" para rodar na hora
+
+permissions:
+  contents: write
+
+concurrency:
+  group: atualizar-dados
+  cancel-in-progress: false
+
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Baixar a planilha de tintas
+        env:
+          URL: ${{ vars.TINTAS_CSV_URL }}
+        if: ${{ vars.TINTAS_CSV_URL != '' }}
+        run: curl -fsSL "$URL" -o tintas.csv
+
+      - name: Coletar campeonatos no Play Hub
+        run: python scripts/coleta_fortaleza.py
+
+      - name: Salvar no repositório
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Nada novo."
+          else
+            git commit -m "Atualiza dados $(date -u +%Y-%m-%d)"
+            git push
+          fi
