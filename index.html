@@ -84,6 +84,9 @@ tr.click{cursor:pointer}tr.click:hover td{background:#ffffff06}
 .ghost{background:none;border:1px dashed var(--line);border-radius:8px;padding:6px 10px;color:var(--mute);font-size:14px}
 .btn{background:var(--acc);color:#06201d;border:0;border-radius:10px;padding:10px 16px;font-weight:700;min-height:44px}
 .btn.sec{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.lista summary{cursor:pointer;color:var(--acc);list-style:none;display:inline}
+.lista ul{margin:6px 0 0;padding:0;list-style:none;columns:2 220px;font-size:14px}
+.lista li{break-inside:avoid;padding:1px 0}
 .note{border-left:3px solid var(--acc);padding:10px 14px;background:#4fd1c512;border-radius:6px;font-size:15px}
 .empty{padding:28px;text-align:center;color:var(--mute);border:1px dashed var(--line);border-radius:14px}
 .matrix td{text-align:center;font-variant-numeric:tabular-nums;font-size:14px;padding:8px 6px}
@@ -205,6 +208,8 @@ const TZ='America/Fortaleza';
 const COR={40894:'var(--acc)',17625:'var(--sapphire)',66860:'var(--amber)'};
 // Link da planilha de tintas (Google Sheets) para quem for registrar. Deixe '' para esconder o botão.
 const PLANILHA='';
+// Link do formulário "Registro de deck" (Google Forms, criado pelo scripts/formulario.gs). Deixe '' para esconder o botão.
+const FORMULARIO='';
 const fmtD=(iso,o)=>new Date(iso).toLocaleDateString('pt-BR',{timeZone:TZ,...o});
 const pct=x=>isFinite(x)?(x*100).toFixed(1).replace('.',',')+'%':'–';
 
@@ -226,11 +231,21 @@ const fmtTag=f=>`<span class="tag ${esc(String(f).toLowerCase())}">${esc(f)}</sp
 function inkOf(e,p){
   const r=C.remoto.get(e.id+'-'+p);
   if(r&&r.t&&r.t.length) return {t:r.t,a:r.a||'',src:'site'};
+  const f=e.decks&&e.decks[String(p)];
+  if(f&&f.t&&f.t.length) return {t:f.t,a:f.a||'',lista:f.lista,link:f.link,src:'form'};
   const m=manual.get(e.id+'-'+p);
   if(m&&m.t&&m.t.length) return {t:m.t,a:m.a||'',src:'manual'};
   const api=e.tintasApi&&e.tintasApi[String(p)];
   if(api) return {t:api,a:'',src:'api'};
   return null;
+}
+
+// Link e decklist vindos do formulário
+function deckExtra(ink){
+  if(!ink)return '';let h='';
+  if(ink.link)h+=` <a class="small" href="${esc(ink.link)}" target="_blank" rel="noopener">ver deck ↗</a>`;
+  if(ink.lista&&ink.lista.length)h+=`<details class="lista"><summary class="small">lista (${ink.lista.reduce((s,x)=>s+x[0],0)} cartas)</summary><ul>${ink.lista.map(([n,c])=>`<li><b>${n}</b> ${esc(c)}</li>`).join('')}</ul></details>`;
+  return h;
 }
 
 function filtered(){
@@ -492,7 +507,7 @@ function vEvento(id){
   const r=rounds[S.round];
   const canEdit=C.admin&&!!window.FB||(meuP()!=null&&rk.some(c=>c.p===meuP())&&!!window.FB);
   const inkCell=c=>{const ink=inkOf(e,c.p);
-    if(!S.edit||!podeEditar(c.p)) return ink?`${dots(ink.t)} <span class="small muted">${esc(ink.a||deckName(ink.t))}</span>`:'<span class="small muted">–</span>';
+    if(!S.edit||!podeEditar(c.p)) return ink?`${dots(ink.t)} <span class="small muted">${esc(ink.a||deckName(ink.t))}</span>${deckExtra(ink)}`:'<span class="small muted">–</span>';
     return picker(e.id,c.p)};
   return `<p><a href="#campeonatos">← Campeonatos</a></p>
   <div class="head"><div><h2>${esc(e.nome)}</h2>${isSet(e)?'<span class="tag sc" style="margin-top:8px">★ Set Championship · '+esc(setRot(setDe(e)))+'</span>':''}<p class="muted" style="margin:6px 0 0">${esc(loja(e.loja).nome)} · ${esc(fmtD(e.inicio,{weekday:'long',day:'2-digit',month:'long',year:'numeric'}))} · ${e.classificacao.length} jogadores · ${fmtTag(e.formato)} · <a href="https://tcg.ravensburgerplay.com/events/${e.id}">ver no Play Hub</a></p></div>
@@ -546,11 +561,16 @@ function vMeta(){
 
 function vTintas(){
   const evs=filtered(); if(!evs.length) return emptyFilter();
-  return `<div class="head"><h2>Tintas dos decks</h2>${PLANILHA?`<a class="btn" href="${esc(PLANILHA)}" style="text-decoration:none">Abrir planilha de registro</a>`:''}</div>
-  <p class="muted">A plataforma não guarda os decks dos campeonatos locais. ${C.ativo?'Cada jogador entra com a conta Google, vincula ao seu perfil (com aprovação do administrador) e registra as tintas dos próprios decks.':'As tintas vêm de uma planilha que a comunidade preenche.'}</p>
+  const FM=D.formulario, pend=FM&&FM.pendentes||[];
+  return `<div class="head"><h2>Tintas dos decks</h2><div class="filters" style="padding:0">${FORMULARIO?`<a class="btn" href="${esc(FORMULARIO)}" target="_blank" rel="noopener" style="text-decoration:none">Registrar meu deck</a>`:''}${PLANILHA?`<a class="btn sec" href="${esc(PLANILHA)}" style="text-decoration:none">Abrir planilha de registro</a>`:''}</div></div>
+  ${FORMULARIO?`<p class="note">Jogou um torneio? Preencha o formulário com o deck que usou: escolha o torneio, o seu nick e as tintas. O painel cruza com o resultado do Play Hub na atualização da madrugada.</p>`:''}
+  ${FM?`<p class="small muted">Formulário: ${FM.respostas} resposta${FM.respostas===1?'':'s'}, ${FM.cruzadas} deck${FM.cruzadas===1?'':'s'} no painel${FM.aguardando?`, ${FM.aguardando} aguardando o resultado do torneio`:''}${pend.length?`, ${pend.length} sem par (lista no fim da página)`:''}.</p>`:''}
+  <p class="muted">A plataforma não guarda os decks dos campeonatos locais. ${C.ativo?'Cada jogador entra com a conta Google, vincula ao seu perfil (com aprovação do administrador) e registra as tintas dos próprios decks.':(FORMULARIO?'Os decks vêm do formulário que os jogadores preenchem depois de cada torneio e da planilha da comunidade.':'As tintas vêm de uma planilha que a comunidade preenche.')}</p>
   ${C.ativo?`<p>${C.user?(meuP()!=null?'<a class="btn" href="#conta" style="text-decoration:none">Registrar meus decks</a>':'<a class="btn" href="#conta" style="text-decoration:none">Vincular meu perfil</a>'):'<button class="btn" type="button" data-acao="entrar">Entrar com Google</button>'}</p>`:''}
   <div class="list">${evs.map(e=>{const n=e.classificacao.length,reg=e.classificacao.filter(c=>inkOf(e,c.p)).length;
-   return `<a class="evrow" href="#evento-${e.id}"><span class="d"><b>${esc(fmtD(e.inicio,{day:'2-digit'}))}</b>${esc(fmtD(e.inicio,{month:'short',year:'2-digit'}))}</span><span><span class="t">${esc(e.nome)}</span><br><span class="small muted">${esc(loja(e.loja).curto)} ${fmtTag(e.formato)}</span></span><span class="r" style="min-width:110px"><span class="small ${reg===n?'':'muted'}">${reg}/${n} registrados</span><span class="bar" style="display:block;margin-top:6px;width:${n?reg/n*100:0}%;min-width:3px"></span></span></a>`}).join('')}</div>`;
+   return `<a class="evrow" href="#evento-${e.id}"><span class="d"><b>${esc(fmtD(e.inicio,{day:'2-digit'}))}</b>${esc(fmtD(e.inicio,{month:'short',year:'2-digit'}))}</span><span><span class="t">${esc(e.nome)}</span><br><span class="small muted">${esc(loja(e.loja).curto)} ${fmtTag(e.formato)}</span></span><span class="r" style="min-width:110px"><span class="small ${reg===n?'':'muted'}">${reg}/${n} registrados</span><span class="bar" style="display:block;margin-top:6px;width:${n?reg/n*100:0}%;min-width:3px"></span></span></a>`}).join('')}</div>
+  ${pend.length?`<section class="card" style="margin-top:20px"><h3>Respostas do formulário sem par</h3><p class="small muted" style="margin:4px 0 10px">Não deu para ligar essas respostas a um jogador do torneio. Normalmente é nick digitado diferente do Play Hub ou torneio errado: peça para a pessoa responder de novo.</p>
+  <div class="scroll"><table class="stack"><thead><tr><th>Enviada em</th><th>Nick</th><th>Torneio</th><th>Motivo</th></tr></thead><tbody>${pend.slice().reverse().map(x=>`<tr><td class="small">${esc(x.quando)}</td><td>${esc(x.nick||'–')}</td><td class="small">${esc(x.torneio)}</td><td class="small muted">${esc(x.motivo)}</td></tr>`).join('')}</tbody></table></div></section>`:''}`;
 }
 
 function picker(eid,p){
@@ -947,7 +967,7 @@ async function boot(){
   for(const l of D.lojas){const o=document.createElement('option');o.value=l.id;o.textContent=l.curto;$('fLoja').append(o)}
   let f=S.f;if(!f){try{f=JSON.parse(localStorage.getItem('lf-filtros')||'null')}catch{}}
   if(f){$('fLoja').value=f[0]||'';$('fFormato').value=f[1]||'';$('fPeriodo').value=f[2]||''}
-  $('foot').textContent=`Dados públicos do Ravensburger Play Hub, atualizados em ${new Date(D.atualizado).toLocaleString('pt-BR',{timeZone:TZ,day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'})}. Tintas: registradas pelos próprios jogadores, pela planilha da comunidade ou pelo Play Hub quando a loja pede decklist.`;
+  $('foot').textContent=`Dados públicos do Ravensburger Play Hub, atualizados em ${new Date(D.atualizado).toLocaleString('pt-BR',{timeZone:TZ,day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'})}. Decks: informados pelos próprios jogadores (no site ou pelo formulário), pela planilha da comunidade ou pelo Play Hub quando a loja pede decklist.`;
   route();
   try{
     const r=await fetch('tintas.csv',{cache:'no-cache'});

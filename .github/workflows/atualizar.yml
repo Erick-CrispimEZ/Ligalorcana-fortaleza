@@ -33,6 +33,18 @@ jobs:
             echo "Segredo TINTAS_CSV_URL não configurado; mantendo o tintas.csv atual."
           fi
 
+      - name: Baixar as respostas do formulário de decks
+        env:
+          URL: ${{ secrets.FORMS_CSV_URL }}
+        run: |
+          if [ -n "$URL" ]; then
+            curl -fsSL "$URL" -o "$RUNNER_TEMP/formulario.csv"
+            echo "FORMULARIO_CSV=$RUNNER_TEMP/formulario.csv" >> "$GITHUB_ENV"
+            echo "Respostas baixadas."
+          else
+            echo "Segredo FORMS_CSV_URL não configurado; seguindo sem o formulário."
+          fi
+
       - name: Coletar campeonatos no Play Hub
         run: python scripts/coleta_fortaleza.py
 

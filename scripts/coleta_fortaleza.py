@@ -4,10 +4,16 @@ e gera dados.json (o site lê) e participacoes.csv (base da planilha de tintas).
 Uso:  python scripts/coleta_fortaleza.py
 Eventos encerrados ficam em cache/ e não são baixados de novo.
 Se existir tintas.csv (cópia da planilha), as tintas já registradas entram no participacoes.csv.
+Se a variável FORMULARIO_CSV apontar para o CSV de respostas do formulário "Registro de deck"
+(scripts/formulario.gs), os decks informados são cruzados com os torneios e entram no dados.json.
 """
 import csv
+import difflib
 import json
+import os
+import re
 import time
+import unicodedata
 import urllib.request
 from datetime import datetime
 from pathlib import Path
@@ -33,6 +39,11 @@ COLUNAS = ["evento_id", "data", "loja", "evento", "posicao", "jogador_id", "joga
 
 INK = {"amber": "amber", "amethyst": "amethyst", "emerald": "emerald",
        "ruby": "ruby", "sapphire": "sapphire", "steel": "steel"}
+ORDEM_TINTAS = ["amber", "amethyst", "emerald", "ruby", "sapphire", "steel"]
+APELIDO_TINTA = {"ambar": "amber", "amber": "amber", "ametista": "amethyst", "amethyst": "amethyst",
+                 "esmeralda": "emerald", "emerald": "emerald", "rubi": "ruby", "ruby": "ruby",
+                 "safira": "sapphire", "sapphire": "sapphire", "aco": "steel", "steel": "steel"}
+NAO_ESTOU = "nao estou na lista"
 
 
 def get(path):
@@ -258,9 +269,142 @@ def main():
         "proximos": sorted(proximos, key=lambda e: e["inicio"]),
         "online": meta_online(),
     }
+    form = os.environ.get("FORMULARIO_CSV")
+    if form and Path(form).exists():
+        dados["formulario"] = cruzar_formulario(Path(form), dados)
     SAIDA.write_text(json.dumps(dados, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     escrever_participacoes(dados)
     print(f"\nOK: {len(eventos)} campeonatos, {len(jogadores)} jogadores, {len(proximos)} próximos -> {SAIDA}")
+
+
+def sem_acento(txt):
+    txt = unicodedata.normalize("NFD", str(txt or ""))
+    return "".join(c for c in txt if unicodedata.category(c) != "Mn").strip().lower()
+
+
+def chave_nome(txt):
+    """Nome comparável: sem acento, sem maiúsculas, só letras e números."""
+    return re.sub(r"[^a-z0-9]", "", sem_acento(txt))
+
+
+def ler_decklist(txt):
+    """'4 Nome da carta' por linha -> [[4, 'Nome da carta'], ...]. Linhas fora do padrão são ignoradas."""
+    cartas = []
+    for linha in str(txt or "").splitlines():
+        m = re.match(r"^\s*(\d{1,2})\s*x?\s+(.+?)\s*$", linha, re.I)
+        if m and 0 < int(m.group(1)) <= 4:
+            cartas.append([int(m.group(1)), m.group(2)[:80]])
+    return cartas[:80]
+
+
+def colunas_formulario(cabecalho):
+    """Acha as perguntas do formulário pelo título (ver scripts/formulario.gs)."""
+    col = {}
+    for i, h in enumerate(cabecalho):
+        k = sem_acento(h)
+        if "nao esta na lista" in k:
+            col.setdefault("nick_novo", i)
+        elif "nick" in k:
+            col.setdefault("nick", i)
+        elif "torneio" in k:
+            col.setdefault("torneio", i)
+        elif "tintas" in k:
+            col.setdefault("tintas", i)
+        elif "nome do deck" in k:
+            col.setdefault("nome", i)
+        elif "decklist" in k:
+            col.setdefault("lista", i)
+        elif "link" in k:
+            col.setdefault("link", i)
+    return col
+
+
+def achar_jogador(escolha, digitado, ev, dados):
+    """Devolve (id do jogador, motivo se não achou)."""
+    participantes = [c["p"] for c in ev["classificacao"]]
+    nomes = {p: dados["jogadores"].get(str(p), "") for p in participantes}
+    m = re.search(r"·\s*id\s*(\d+)\s*$", escolha)
+    if m:
+        p = int(m.group(1))
+        return (p, None) if p in participantes else (None, "o jogador escolhido não jogou esse torneio")
+    if sem_acento(escolha) and sem_acento(escolha) != NAO_ESTOU:
+        alvo = chave_nome(escolha)
+        achou = [p for p in participantes if chave_nome(nomes[p]) == alvo]
+        if len(achou) == 1:
+            return achou[0], None
+        return None, "o jogador escolhido não jogou esse torneio"
+    alvo = chave_nome(digitado)
+    if not alvo:
+        return None, "nick em branco"
+    achou = [p for p in participantes if chave_nome(nomes[p]) == alvo]
+    if len(achou) == 1:
+        return achou[0], None
+    notas = sorted(((difflib.SequenceMatcher(None, alvo, chave_nome(nomes[p])).ratio(), p) for p in participantes),
+                   reverse=True)
+    if notas and notas[0][0] >= 0.8 and (len(notas) == 1 or notas[1][0] < notas[0][0] - 0.1):
+        return notas[0][1], None
+    return None, "nick não encontrado nesse torneio"
+
+
+def cruzar_formulario(caminho, dados):
+    """Cruza as respostas do formulário com os torneios e grava os decks em cada evento."""
+    with caminho.open(encoding="utf-8-sig", newline="") as f:
+        linhas = list(csv.reader(f))
+    if not linhas:
+        return {"respostas": 0, "cruzadas": 0, "aguardando": 0, "pendentes": []}
+    col = colunas_formulario(linhas[0])
+    falta = [c for c in ("torneio", "nick", "tintas") if c not in col]
+    if falta:
+        print(f"  formulário: perguntas não encontradas: {', '.join(falta)}")
+        return {"respostas": len(linhas) - 1, "cruzadas": 0, "aguardando": 0, "pendentes": [],
+                "erro": "perguntas não encontradas: " + ", ".join(falta)}
+
+    por_id = {e["id"]: e for e in dados["eventos"]}
+    proximos = {e["id"] for e in dados["proximos"]}
+    agora = datetime.now().astimezone()
+    pega = lambda r, c: r[col[c]].strip() if c in col and col[c] < len(r) else ""  # noqa: E731
+    decks, pendentes, aguardando, respostas = {}, [], 0, 0
+    for r in linhas[1:]:
+        if not any(x.strip() for x in r):
+            continue
+        respostas += 1
+        rotulo, escolha, digitado = pega(r, "torneio"), pega(r, "nick"), pega(r, "nick_novo")
+        quem = digitado if sem_acento(escolha) in ("", NAO_ESTOU) else escolha
+        pend = {"quando": r[0].strip() if r else "", "torneio": rotulo[:120], "nick": quem[:60]}
+        m = re.search(r"#(\d+)\s*$", rotulo)
+        ev = por_id.get(int(m.group(1))) if m else None
+        if not ev:
+            if m and int(m.group(1)) in proximos:
+                aguardando += 1  # torneio de hoje: o resultado entra na próxima coleta
+            else:
+                pendentes.append({**pend, "motivo": "torneio não encontrado"})
+            continue
+        p, motivo = achar_jogador(escolha, digitado, ev, dados)
+        if p is None:
+            pendentes.append({**pend, "motivo": motivo})
+            continue
+        tintas_ = [APELIDO_TINTA.get(sem_acento(x)) for x in pega(r, "tintas").split(",")]
+        tintas_ = [k for k in ORDEM_TINTAS if k in tintas_]
+        if not tintas_ or len(tintas_) > 2:
+            pendentes.append({**pend, "motivo": "tintas inválidas"})
+            continue
+        deck = {"t": tintas_}
+        if pega(r, "nome"):
+            deck["a"] = pega(r, "nome")[:60]
+        lista = ler_decklist(pega(r, "lista"))
+        if lista:
+            deck["lista"] = lista
+        link = pega(r, "link")
+        if re.match(r"^https?://", link):
+            deck["link"] = link[:300]
+        decks[(ev["id"], p)] = deck  # a última resposta vale
+
+    for (eid, p), deck in decks.items():
+        por_id[eid].setdefault("decks", {})[str(p)] = deck
+    print(f"  formulário: {respostas} respostas, {len(decks)} decks cruzados, "
+          f"{aguardando} aguardando resultado, {len(pendentes)} sem par")
+    return {"respostas": respostas, "cruzadas": len(decks), "aguardando": aguardando,
+            "pendentes": pendentes[-50:], "lido": agora.isoformat(timespec="minutes")}
 
 
 def escrever_participacoes(dados):

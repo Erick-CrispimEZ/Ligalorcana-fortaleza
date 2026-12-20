@@ -33,6 +33,23 @@ As lojas locais não pedem decklist na plataforma, então as tintas vêm de uma 
 Campeonatos novos: depois de cada atualização, as linhas novas aparecem no `participacoes.csv`;
 copie-as para o fim da planilha.
 
+## Formulário de decks (Google Forms)
+
+Depois de cada torneio, o jogador informa no formulário o torneio, o nick e o deck (tintas, nome,
+decklist e link). A coleta diária cruza cada resposta com o resultado do Play Hub.
+
+1. Em [script.google.com](https://script.google.com), crie um projeto, cole o `scripts/formulario.gs`
+   e execute `criarFormulario`. Ele cria o formulário e a planilha de respostas, e agenda a
+   atualização diária das listas de torneios e jogadores (lidas do `dados.json`).
+2. O registro de execução mostra o link CSV das respostas: cadastre como segredo `FORMS_CSV_URL`
+   em **Settings → Secrets and variables → Actions**.
+3. Coloque o link do formulário em `const FORMULARIO=''` no `index.html` para aparecer o botão
+   "Registrar meu deck".
+
+O torneio é reconhecido pelo `#id` no fim da opção e o jogador pelo nick (com tolerância a pequenos
+erros de digitação). Se a mesma pessoa responder duas vezes para o mesmo torneio, vale a última.
+Respostas que não batem aparecem no fim da página Tintas.
+
 ## Login e decks registrados pelos jogadores (Firebase, plano gratuito)
 
 - `firebase-config.js`: configuração do app Web do Firebase. Enquanto estiver `null`, o site
@@ -42,7 +59,7 @@ copie-as para o fim da planilha.
 - As regras de segurança do Firestore ficam só no Console do Firebase (não neste repositório).
   Elas garantem que cada jogador só altera o próprio deck e que só o administrador aprova vínculos.
 
-Ordem de prioridade das tintas: registro no site, depois a planilha, depois o Play Hub.
+Ordem de prioridade das tintas: registro no site, depois o formulário, depois a planilha, depois o Play Hub.
 
 ## Temporadas do ranking
 
