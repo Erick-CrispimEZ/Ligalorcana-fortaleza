@@ -62,6 +62,18 @@ section{margin-bottom:40px}
 .dots{display:inline-flex;gap:4px;vertical-align:middle}
 .dot{width:14px;height:14px;border-radius:50%;display:inline-block;box-shadow:inset 0 -2px 0 #0004,0 0 0 1.5px rgba(255,255,255,.22)}
 .dot.big{width:20px;height:20px}
+.dots .tinta{width:19px;height:22px;display:block;filter:drop-shadow(0 1px 2px #0006)}.dots .tinta.big{width:28px;height:32px}
+.dots{gap:3px}
+/* ícones 3D (Fluent Emoji, MIT) */
+img.ic3d{width:1.35em;height:1.35em;vertical-align:-.3em;display:inline-block;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
+h2 img.ic3d{width:1.15em;height:1.15em;vertical-align:-.15em;margin-right:6px}h3 img.ic3d{margin-right:4px}
+img.ic3d.big{width:36px;height:36px;vertical-align:-8px}
+.kpi .kicon{display:block;width:36px;height:36px;margin-bottom:8px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.4))}
+nav a img.ic3d{width:20px;height:20px;vertical-align:-4px;margin-right:6px}
+img.medal3d{width:32px;height:32px;flex:none;filter:drop-shadow(0 2px 3px rgba(0,0,0,.4))}td img.medal3d{width:28px;height:28px;vertical-align:middle}
+.trofeu{position:absolute;right:22px;top:20px;width:76px;height:76px;filter:drop-shadow(0 10px 18px rgba(0,0,0,.45));animation:flutua 4s ease-in-out infinite;pointer-events:none}
+@keyframes flutua{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-6px) rotate(-2deg)}}
+@media(max-width:560px){.trofeu{width:54px;height:54px}}
 .tag{display:inline-block;font-size:13px;padding:2px 9px;border-radius:99px;background:#0E0B2B;border:1px solid var(--line);color:var(--mute);white-space:nowrap}
 .tag.core{color:var(--ouro)}.tag.infinity{color:var(--pessego)}.tag.sealed{color:#c9b6f2}
 .list{display:flex;flex-direction:column;gap:8px}
@@ -88,8 +100,9 @@ tr.click{cursor:pointer}tr.click:hover td{background:#ffffff08}
 .match .sc{text-align:center;font-variant-numeric:tabular-nums;color:var(--mute)}
 .match .w{font-weight:700;color:var(--win)}
 .inkpick{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-.inkpick button{width:34px;height:34px;border-radius:50%;border:2px solid transparent;padding:0;opacity:.28}
-.inkpick button.on{opacity:1;border-color:#fff}
+.inkpick button{width:40px;height:44px;border:0;background:none;padding:0;opacity:.35;filter:grayscale(.5);transition:transform .15s,opacity .15s}
+.inkpick button img{width:100%;height:100%;display:block}
+.inkpick button.on{opacity:1;filter:none;transform:scale(1.08)}
 .inkpick input{width:150px;min-height:36px;padding:5px 9px;font-size:15px}
 .ghost{background:none;border:1px dashed var(--line);border-radius:8px;padding:6px 10px;color:var(--mute);font-size:14px}
 .btn{background:var(--ouro);color:var(--noite);border:0;border-radius:99px;padding:10px 20px;font-weight:800;min-height:44px;letter-spacing:.02em}
@@ -179,7 +192,7 @@ a.agi:hover{border-color:var(--acc)}.agi.fut{border-color:color-mix(in srgb,var(
 .sectit{font-size:13px;color:var(--ouro);margin:0 0 12px;font-family:var(--f-texto);font-weight:800;text-transform:uppercase;letter-spacing:.16em}
 .rec{border-top:3px solid var(--rc);gap:8px}
 .rech{display:flex;gap:10px;align-items:center}
-.recic{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;background:color-mix(in srgb,var(--rc) 18%,transparent);color:var(--rc);flex:none}.recic .ic{width:22px;height:22px}
+.recic{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;background:color-mix(in srgb,var(--rc) 16%,transparent);flex:none}.recic img.ic3d{width:32px;height:32px}
 .recv{color:var(--mute);margin-bottom:4px;font-weight:400}.recv b{font:400 34px var(--f-num);color:var(--rc)}
 /* abertura: céu de crepúsculo, cúpula e escudo */
 .abre{position:relative;border-radius:22px;overflow:hidden;background:var(--noite);margin-bottom:28px;min-height:250px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:32px;align-items:center;padding:28px 36px 40px}
@@ -200,7 +213,7 @@ footer::before{content:"";position:absolute;inset:0;background:repeating-linear-
 footer .wrap{position:relative}footer .lema{font-family:var(--f-num);font-size:22px;color:var(--pessego);margin:0 0 10px}footer .isencao{margin:10px 0 0;font-size:13px;opacity:.85}
 .saving{position:fixed;right:16px;bottom:16px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 14px;font-size:14px;display:none}
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 <script src="firebase-config.js"></script>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -210,7 +223,7 @@ footer .wrap{position:relative}footer .lema{font-family:var(--f-num);font-size:2
   <div class="wrap top">
     <a class="brand" href="#central">Lorcana TCG CE · Fortaleza</a>
     <nav id="nav">
-      <a href="#central">Central</a><a href="#campeonatos">Campeonatos</a><a href="#ranking">Ranking</a><a href="#jogadores">Jogadores</a><a href="#meta">Meta</a><a href="#recordes">Recordes</a><a href="#tintas">Tintas</a>
+      <a href="#central"><img class="ic3d" src="assets/icones/sparkles.png" alt="">Central</a><a href="#campeonatos"><img class="ic3d" src="assets/icones/trophy.png" alt="">Campeonatos</a><a href="#ranking"><img class="ic3d" src="assets/icones/up.png" alt="">Ranking</a><a href="#jogadores"><img class="ic3d" src="assets/icones/people.png" alt="">Jogadores</a><a href="#meta"><img class="ic3d" src="assets/icones/crystal.png" alt="">Meta</a><a href="#recordes"><img class="ic3d" src="assets/icones/m1.png" alt="">Recordes</a><a href="#tintas"><img class="ic3d" src="assets/icones/cards.png" alt="">Tintas</a>
     </nav>
     <div class="conta" id="contaBox"></div>
   </div>
@@ -222,7 +235,7 @@ footer .wrap{position:relative}footer .lema{font-family:var(--f-num);font-size:2
 </header>
 <main class="wrap" id="app"><p class="muted">Embaralhando os campeonatos…</p></main>
 <footer><div class="wrap"><p class="lema">A magia tem sotaque.</p><div id="foot">Dados públicos do Ravensburger Play Hub.</div>
-<p class="isencao">Comunidade independente de jogadores de Fortaleza/CE. Não temos vínculo oficial com Disney, Ravensburger ou COPAG. Disney Lorcana é marca registrada de Disney.</p></div></footer>
+<p class="isencao">Símbolos das tintas: Disney Lorcana / Ravensburger, via duels.ink. Ícones 3D: Fluent Emoji (Microsoft, licença MIT).<br>Comunidade independente de jogadores de Fortaleza/CE. Não temos vínculo oficial com Disney, Ravensburger ou COPAG. Disney Lorcana é marca registrada de Disney.</p></div></footer>
 <div class="saving" id="saving" role="status" aria-live="polite"></div>
 
 <script>
@@ -250,7 +263,9 @@ const meuP=()=>C.pedido&&C.pedido.status==='aprovado'?C.pedido.p:null;
 const podeEditar=p=>!!window.FB&&(C.admin||(meuP()!=null&&meuP()===p));
 const verif=p=>C.vinculos[String(p)]?' <span class="verif" title="Conta vinculada e aprovada">verificado</span>':'';
 
-const dots=(t,big)=>t&&t.length?`<span class="dots" title="${esc(t.map(k=>INKNAME[k]).join(' / '))}">${t.map(k=>`<i class="dot${big?' big':''}" style="background:var(--${esc(k)})"></i>`).join('')}</span>`:'';
+// Brasões das tintas (símbolos oficiais de Disney Lorcana, arquivos do duels.ink)
+const crest=(k,c='')=>ORDER.includes(k)?`<img class="tinta ${c}" src="assets/tintas/${k}.svg" alt="${esc(INKNAME[k])}" width="19" height="22" loading="lazy">`:'';
+const dots=(t,big)=>t&&t.length?`<span class="dots" title="${esc(t.map(k=>INKNAME[k]).join(' / '))}">${t.map(k=>crest(k,big?'big':'')).join('')}</span>`:'';
 const deckName=t=>t&&t.length?t.map(k=>INKNAME[k]).join(' / '):'';
 const pname=p=>D.jogadores[String(p)]||('Jogador '+p);
 const loja=id=>D.lojas.find(l=>l.id===id)||{curto:'?',nome:'?'};
@@ -367,8 +382,11 @@ const IC={
   ticket:'<path d="M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4z"/><path d="M14 7v10" stroke-dasharray="2 2"/>',
   book:'<path d="M4 4h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4zM20 4h-6a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6z"/>',
 };
-const icon=(n,c='')=>`<svg class="ic ${c}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n]||''}</svg>`;
-const medalha=n=>`<span class="medal m${n<=3?n:4}" aria-label="${n}º lugar">${n}</span>`;
+// Ícones 3D: Fluent Emoji da Microsoft (licença MIT, assets/icones/LICENSE)
+const ICONES3D=new Set(['trophy','crown','flame','shield','star','target','medal','swords','calendar','users','sprout','bolt','pin','phone','mail','globe','clock','ticket','book','chart','cards','sparkles','game','handshake','store','memo','up','crystal','people','m1','m2','m3']);
+const icon=(n,c='')=>ICONES3D.has(n)?`<img class="ic3d ${c}" src="assets/icones/${n}.png" alt="" width="24" height="24" loading="lazy">`:`<svg class="ic ${c}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n]||''}</svg>`;
+const kicon=n=>`<img class="kicon" src="assets/icones/${n}.png" alt="" width="38" height="38" loading="lazy">`;
+const medalha=n=>n<=3?`<img class="medal3d" src="assets/icones/m${n}.png" alt="${n}º lugar" width="32" height="32">`:`<span class="medal m4" aria-label="${n}º lugar">${n}</span>`;
 const fmtHora=iso=>new Date(iso).toLocaleTimeString('pt-BR',{timeZone:TZ,hour:'2-digit',minute:'2-digit'});
 const diaSem=iso=>['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(new Intl.DateTimeFormat('en-US',{timeZone:TZ,weekday:'short'}).format(new Date(iso)));
 const SEM_NOME=['domingo','segunda','terça','quarta','quinta','sexta','sábado'];
@@ -397,7 +415,7 @@ function vCentral(){
   </section>
   <section class="hero">
     <a class="champ" href="#evento-${e.id}" style="text-decoration:none;color:inherit">
-      <span class="brilho" aria-hidden="true" style="right:28px;top:26px;font-size:20px">✦</span><span class="brilho" aria-hidden="true" style="right:70px;top:58px;font-size:11px">✦</span>
+      <img class="trofeu" src="assets/icones/trophy.png" alt="" width="76" height="76"><span class="brilho" aria-hidden="true" style="right:104px;top:30px;font-size:13px">✦</span>
       <div class="crown">${icon('trophy')} Último campeão · ${esc(loja(e.loja).curto)} · ${esc(fmtD(e.inicio,{day:'2-digit',month:'long'}))} ${isSet(e)?'<span class="tag sc">Set Championship</span>':''}</div>
       <div class="name">${esc(pname(top[0].p))}</div>
       <div>${dots(ink0?.t,true)} <span class="muted">${esc(ink0?(ink0.a||deckName(ink0.t)):'Deck ainda não registrado')}</span></div>
@@ -406,12 +424,12 @@ function vCentral(){
     </a>
     <div class="grid">
       <div class="kpis">
-        <div class="card kpi"><b>${evs.length}</b><span>campeonatos</span></div>
-        <div class="card kpi"><b>${ps.length}</b><span>Iluminadores na mesa</span></div>
-        <div class="card kpi"><b>${partidas.toLocaleString('pt-BR')}</b><span>partidas</span></div>
-        <div class="card kpi"><b>${meta.parts?Math.round(meta.withInk/meta.parts*100):0}%</b><span>decks registrados</span></div>
+        <div class="card kpi">${kicon('trophy')}<b>${evs.length}</b><span>campeonatos</span></div>
+        <div class="card kpi">${kicon('people')}<b>${ps.length}</b><span>Iluminadores na mesa</span></div>
+        <div class="card kpi">${kicon('swords')}<b>${partidas.toLocaleString('pt-BR')}</b><span>partidas</span></div>
+        <div class="card kpi">${kicon('cards')}<b>${meta.parts?Math.round(meta.withInk/meta.parts*100):0}%</b><span>decks registrados</span></div>
       </div>
-      <div class="card"><h3>Público dos últimos campeonatos</h3><p class="small muted" style="margin:4px 0 0">Do mais recente para o mais antigo.</p>
+      <div class="card"><h3>${icon('chart')} Público dos últimos campeonatos</h3><p class="small muted" style="margin:4px 0 0">Do mais recente para o mais antigo.</p>
         <div class="bars" style="margin-top:10px">${recent.map(e=>`<a class="r" href="#evento-${e.id}" style="color:inherit;text-decoration:none"><span class="small" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(fmtD(e.inicio,{day:'2-digit',month:'2-digit'}))} ${esc(loja(e.loja).curto)}${isSet(e)?' ★':''}</span><span class="bar" style="width:${e.classificacao.length/maxN*100}%;background:${COR[e.loja]||'var(--steel)'}"></span><span class="small n">${e.classificacao.length}</span></a>`).join('')}</div>
         <p class="small muted" style="margin:6px 0 0">${D.lojas.filter(l=>evs.some(e=>e.loja===l.id)).map(l=>`<span style="color:${COR[l.id]}">●</span> ${esc(l.curto)}`).join(' · ')} · ★ Set Championship</p>
       </div>
@@ -424,7 +442,7 @@ function vCentral(){
       <p class="small muted" style="margin:0 0 12px">Títulos nos torneios semanais das lojas.</p>${lista(topLiga,'titLiga')}</div>
   </section>
   <section>${vAgenda()}</section>
-  <section><div class="head"><h2>Lojas</h2></div><div class="grid g3">${lojasCards()}</div></section>`;
+  <section><div class="head"><h2>${icon('store')} Lojas</h2></div><div class="grid g3">${lojasCards()}</div></section>`;
 }
 
 function vAgenda(){
@@ -497,7 +515,7 @@ function vRanking(){
     <optgroup label="Trimestre">${tris.map(t=>op('tri:'+t,`${t.slice(6)}º trimestre de ${t.slice(0,4)}`,S.temp)).join('')}</optgroup>
     <optgroup label="Ano">${anos.map(a=>op('ano:'+a,'Ano de '+a,S.temp)).join('')}</optgroup></select>`;
   const l=$('fLoja').value;
-  const head=`<div class="head"><div><h2>Ranking da temporada</h2><p class="muted small" style="margin:6px 0 0">${plural(evs.length,'etapa','etapas')} · ${l?esc(loja(+l).curto):'todas as lojas'}</p></div><div class="filters" style="padding:0">${selSet}${selPer}</div></div>`;
+  const head=`<div class="head"><div><h2>${icon('up')} Ranking da temporada</h2><p class="muted small" style="margin:6px 0 0">${plural(evs.length,'etapa','etapas')} · ${l?esc(loja(+l).curto):'todas as lojas'}</p></div><div class="filters" style="padding:0">${selSet}${selPer}</div></div>`;
   const banner=S.tset!=='todas'?bannerSet(setInfo(S.tset)):'';
   if(!evs.length) return head+banner+`<div class="empty">Nenhum campeonato nessa temporada com os filtros escolhidos.</div>`;
   const tab=ligaTabela(evs), asc=cron(evs), ult=asc[asc.length-1];
@@ -529,7 +547,7 @@ function emptyFilter(){return `<div class="empty">Nenhum campeonato com esses fi
 function vCampeonatos(){
   const evs=filtered();
   if(!evs.length) return emptyFilter();
-  return `<div class="head"><h2>Campeonatos</h2><span class="muted">${evs.length} encerrados</span></div>
+  return `<div class="head"><h2>${icon('trophy')} Campeonatos</h2><span class="muted">${evs.length} encerrados</span></div>
   <div class="list" id="evlist">${evs.map(e=>{const c=champion(e),ink=inkOf(e,c.p);const reg=e.classificacao.filter(x=>inkOf(e,x.p)).length;
     return `<a class="evrow" href="#evento-${e.id}"><span class="d"><b>${esc(fmtD(e.inicio,{day:'2-digit'}))}</b>${esc(fmtD(e.inicio,{month:'short',year:'2-digit'}))}</span>
     <span><span class="t">${esc(e.nome)}</span> ${isSet(e)?'<span class="tag sc">★ Set Championship</span>':''}<br><span class="small muted">${esc(loja(e.loja).curto)} · ${e.classificacao.length} jogadores · ${e.rodadas.length} rodadas ${fmtTag(e.formato)} ${reg?`· tintas ${reg}/${e.classificacao.length}`:''}</span></span>
@@ -567,7 +585,7 @@ function vJogadores(){
   const q=S.busca.trim().toLowerCase(); if(q) ps=ps.filter(s=>pname(s.p).toLowerCase().includes(q));
   const sorts={titulos:(a,b)=>b.tit-a.tit||b.pod-a.pod||b.v-a.v,wr:(a,b)=>(b.wr||0)-(a.wr||0)||b.v-a.v,eventos:(a,b)=>b.ev-a.ev||b.v-a.v,vitorias:(a,b)=>b.v-a.v||(b.wr||0)-(a.wr||0)};
   ps.sort(sorts[S.sort]||sorts.titulos);
-  return `<div class="head"><div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><h2>Iluminadores</h2><a class="btn sec sm" href="#comparar" style="text-decoration:none;display:inline-flex;align-items:center">Comparar jogadores</a></div>
+  return `<div class="head"><div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><h2>${icon('people')} Iluminadores</h2><a class="btn sec sm" href="#comparar" style="text-decoration:none;display:inline-flex;align-items:center">Comparar jogadores</a></div>
    <div class="filters" style="padding:0"><input type="search" id="busca" placeholder="Buscar jogador" value="${esc(S.busca)}" aria-label="Buscar jogador">
    <select id="ordem" aria-label="Ordenar">${[['titulos','Mais títulos'],['wr','Maior % de vitórias'],['vitorias','Mais vitórias'],['eventos','Mais campeonatos']].map(([v,n])=>`<option value="${v}"${S.sort===v?' selected':''}>${n}</option>`).join('')}</select>
    <select id="minimo" aria-label="Mínimo de campeonatos">${['1','3','5','10'].map(v=>`<option value="${v}"${S.min===v?' selected':''}>${v==='1'?'Todos':'Mín. '+v+' campeonatos'}</option>`).join('')}</select></div></div>
@@ -580,7 +598,7 @@ function vMeta(){
   const evs=filtered(); if(!evs.length) return emptyFilter();
   const m=metaStats(evs);
   const cov=m.parts?m.withInk/m.parts:0;
-  const head=`<div class="head"><div><h2>Meta da região</h2><p class="small muted" style="margin:6px 0 0">Meta é o retrato dos decks que mais aparecem e mais vencem nas nossas mesas.</p></div><span class="muted">${m.withInk} de ${m.parts} participações com tintas (${Math.round(cov*100)}%)</span></div>`;
+  const head=`<div class="head"><div><h2>${icon('crystal')} Meta da região</h2><p class="small muted" style="margin:6px 0 0">Meta é o retrato dos decks que mais aparecem e mais vencem nas nossas mesas.</p></div><span class="muted">${m.withInk} de ${m.parts} participações com tintas (${Math.round(cov*100)}%)</span></div>`;
   if(!m.list.length) return head+`<div class="empty">O tinteiro ainda está vazio por aqui: nenhum deck registrado nesses campeonatos.<br><br><a class="btn" href="#tintas" style="text-decoration:none;display:inline-block">Como registrar</a></div>`;
   const top=m.list.slice(0,10).map(x=>x.k), maxN=m.list[0].n;
   const cell=(a,b)=>{if(a===b)return '<td class="muted">–</td>';const o=m.mx.get(a+'|'+b);if(!o)return '<td class="muted">·</td>';const w=o.v/o.n;
@@ -597,7 +615,7 @@ function vMeta(){
 function vTintas(){
   const evs=filtered(); if(!evs.length) return emptyFilter();
   const FM=D.formulario, pend=FM&&FM.pendentes||[];
-  return `<div class="head"><h2>Tintas dos decks</h2><div class="filters" style="padding:0">${FORMULARIO?`<a class="btn" href="${esc(FORMULARIO)}" target="_blank" rel="noopener" style="text-decoration:none">Registrar meu deck</a>`:''}${PLANILHA?`<a class="btn sec" href="${esc(PLANILHA)}" style="text-decoration:none">Abrir planilha de registro</a>`:''}</div></div>
+  return `<div class="head"><h2>${icon('cards')} Tintas dos decks</h2><div class="filters" style="padding:0">${FORMULARIO?`<a class="btn" href="${esc(FORMULARIO)}" target="_blank" rel="noopener" style="text-decoration:none">Registrar meu deck</a>`:''}${PLANILHA?`<a class="btn sec" href="${esc(PLANILHA)}" style="text-decoration:none">Abrir planilha de registro</a>`:''}</div></div>
   ${FORMULARIO?`<p class="note">Jogou um torneio, Iluminador? Conta pra gente com qual deck. Leva menos de 1 minuto: escolha o torneio, o seu nick e as tintas. Na atualização da madrugada o painel cruza com o resultado do Play Hub e o meta de Fortaleza fica mais completo.</p>`:''}
   ${FM?`<p class="small muted">Formulário: ${FM.respostas} resposta${FM.respostas===1?'':'s'}, ${FM.cruzadas} deck${FM.cruzadas===1?'':'s'} no painel${FM.aguardando?`, ${FM.aguardando} aguardando o resultado do torneio`:''}${pend.length?`, ${pend.length} sem par (lista no fim da página)`:''}.</p>`:''}
   <p class="muted">A plataforma não guarda os decks dos campeonatos locais. ${C.ativo?'Cada jogador entra com a conta Google, vincula ao seu perfil (com aprovação do administrador) e registra as tintas dos próprios decks.':(FORMULARIO?'Os decks vêm do formulário que os jogadores preenchem depois de cada torneio e da planilha da comunidade.':'As tintas vêm de uma planilha que a comunidade preenche.')}</p>
@@ -611,7 +629,7 @@ function vTintas(){
 function picker(eid,p){
   const cur=C.remoto.get(eid+'-'+p)||{t:[],a:''};
   let sug=null;if(!cur.t.length)for(const x of D.eventos){if(x.id===eid)continue;const i=inkOf(x,p);if(i){sug=i;break}}
-  return `<div class="inkpick" data-p="${p}" data-e="${eid}">${INKS.map(([k,n])=>`<button type="button" class="${cur.t.includes(k)?'on':''}" data-ink="${k}" title="${n}" aria-label="${n}" aria-pressed="${cur.t.includes(k)}" style="background:var(--${k})"></button>`).join('')}
+  return `<div class="inkpick" data-p="${p}" data-e="${eid}">${INKS.map(([k,n])=>`<button type="button" class="${cur.t.includes(k)?'on':''}" data-ink="${k}" title="${n}" aria-label="${n}" aria-pressed="${cur.t.includes(k)}"><img src="assets/tintas/${k}.svg" alt=""></button>`).join('')}
     <input type="text" id="arq-${eid}-${p}" data-arq="${p}" data-e="${eid}" maxlength="60" placeholder="Arquétipo (opcional)" value="${esc(cur.a||'')}" aria-label="Arquétipo">
     ${sug?`<button type="button" class="ghost" data-sug="${p}" data-e="${eid}" data-t="${esc(sug.t.join('+'))}" data-a="${esc(sug.a||'')}">Usar ${esc(deckName(sug.t))}</button>`:''}</div>`;
 }
@@ -747,11 +765,11 @@ function vJogador(id){
   return `<p><a href="#jogadores">← Jogadores</a></p>
   <div class="head"><h2>${esc(pname(p))}${verif(p)}</h2><div class="filters" style="padding:0"><a class="btn sec" href="#comparar-${p}-0" style="text-decoration:none">Comparar com…</a>${meuP()===p?'<a class="btn sec" href="#conta" style="text-decoration:none">Registrar meus decks</a>':''}</div></div>
   <div class="kpis" style="margin-bottom:20px">
-   <div class="card kpi"><b>${s.ev}</b><span>campeonatos</span></div>
-   <div class="card kpi"><b>${s.tit}</b><span>${s.tit===1?'título':'títulos'}${s.tit?`: <span style="color:var(--amber)">${s.titSet} de Set</span> · ${s.titLiga} de Liga`:''}</span></div>
-   <div class="card kpi"><b>${s.pod}</b><span>pódios</span></div><div class="card kpi"><b>${pct(s.wr)}</b><span>vitórias (${s.v}-${s.d}-${s.e})</span></div>
-   <div class="card kpi"><b>${melhor.pos}º</b><span>melhor resultado (de ${melhor.n})</span></div><div class="card kpi"><b>${Math.round(topMedio*100)}%</b><span>termina, em média, no top</span></div></div>
-  <section class="card"><div class="head" style="margin-bottom:6px"><h3>Evolução das colocações</h3><span class="small muted"><span style="color:var(--amber)">●</span> título ${D.lojas.filter(l=>asc.some(e=>e.loja===l.id)).map(l=>`<span style="color:${COR[l.id]}">●</span> ${esc(l.curto)}`).join(' ')} <span style="color:var(--acc)">—</span> média dos últimos 5</span></div>
+   <div class="card kpi">${kicon('game')}<b>${s.ev}</b><span>campeonatos</span></div>
+   <div class="card kpi">${kicon('trophy')}<b>${s.tit}</b><span>${s.tit===1?'título':'títulos'}${s.tit?`: <span style="color:var(--amber)">${s.titSet} de Set</span> · ${s.titLiga} de Liga`:''}</span></div>
+   <div class="card kpi">${kicon('m1')}<b>${s.pod}</b><span>pódios</span></div><div class="card kpi">${kicon('swords')}<b>${pct(s.wr)}</b><span>vitórias (${s.v}-${s.d}-${s.e})</span></div>
+   <div class="card kpi">${kicon('star')}<b>${melhor.pos}º</b><span>melhor resultado (de ${melhor.n})</span></div><div class="card kpi">${kicon('up')}<b>${Math.round(topMedio*100)}%</b><span>termina, em média, no top</span></div></div>
+  <section class="card"><div class="head" style="margin-bottom:6px"><h3>${icon('up')} Evolução das colocações</h3><span class="small muted"><span style="color:var(--amber)">●</span> título ${D.lojas.filter(l=>asc.some(e=>e.loja===l.id)).map(l=>`<span style="color:${COR[l.id]}">●</span> ${esc(l.curto)}`).join(' ')} <span style="color:var(--acc)">—</span> média dos últimos 5</span></div>
    ${grafico(hist)}</section>
   <section class="grid g2">
    <div class="card"><h3 style="margin-bottom:8px">Destaques</h3><div class="list">
@@ -805,7 +823,7 @@ function vRecordes(){
   const estreantes=[...primeira].filter(([p,e])=>new Date(e.inicio).getTime()>=ini).map(([p,e])=>({p,e,pos:ranking(e).findIndex(c=>c.p===p)+1})).sort((a,b)=>a.e.inicio<b.e.inicio?1:-1);
   const ativos5=playerStats(recentes).sort((a,b)=>b.ev-a.ev||b.v-a.v).slice(0,5);
   const sec=(t,html)=>html.trim()?`<section><h3 class="sectit">${t}</h3><div class="grid g4">${html}</div></section>`:'';
-  return `<div class="head"><h2>Recordes e curiosidades</h2><span class="muted">${plural(evs.length,'campeonato','campeonatos')} nos filtros</span></div>
+  return `<div class="head"><h2>${icon('m1')} Recordes e curiosidades</h2><span class="muted">${plural(evs.length,'campeonato','campeonatos')} nos filtros</span></div>
   ${sec('Títulos',
     card('Campeão do Set','trophy','var(--amber)',top(ps.map(s=>({p:s.p,v:s.titSet,t:s.titLiga}))),['título de Set','títulos de Set'],'Set Championships vencidos.')+
     card('Campeão da Liga','crown','var(--acc)',top(ps.map(s=>({p:s.p,v:s.titLiga,t:s.titSet}))),['título de Liga','títulos de Liga'],'Torneios semanais das lojas.')+
@@ -863,7 +881,10 @@ async function cardPodio(id){
   aviso('Gerando a imagem…');
   const FT='"Marcellus SC",Georgia,serif',FN='Marcellus,Georgia,serif',FX='Figtree,system-ui,sans-serif';
   await Promise.all([`400 56px ${FT}`,`400 30px ${FN}`,`800 26px ${FX}`,`600 30px ${FX}`,`400 26px ${FX}`].map(f=>document.fonts.load(f).catch(()=>{})));
-  const logo=new Image();logo.src='assets/logo-escudo.png';await logo.decode().catch(()=>{});
+  const carregar=src=>{const im=new Image();im.src=src;return im.decode().then(()=>im,()=>null)};
+  const logo=await carregar('assets/logo-escudo.png')||new Image();
+  const MED=await Promise.all([1,2,3].map(n=>carregar(`assets/icones/m${n}.png`)));
+  const BRASAO=Object.fromEntries(await Promise.all(ORDER.map(async k=>[k,await carregar(`assets/tintas/${k}.svg`)])));
   const W=1080,H=1350,pad=80,cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d');
   const css=n=>getComputedStyle(document.documentElement).getPropertyValue('--'+n).trim();
   const OURO='#FBAB3C',ESTELAR='#F4F6FA',PRATA='#D3D3DF',PESSEGO='#FFB5A7',NOITE='#1F1752';
@@ -879,11 +900,11 @@ async function cardPodio(id){
   const brilho=(x,y,r)=>{g.save();g.fillStyle='#fff';g.shadowColor=OURO;g.shadowBlur=r*1.6;g.beginPath();g.moveTo(x,y-r);g.quadraticCurveTo(x,y,x+r,y);g.quadraticCurveTo(x,y,x,y+r);g.quadraticCurveTo(x,y,x-r,y);g.quadraticCurveTo(x,y,x,y-r);g.fill();g.restore()};
   brilho(150,120,20);brilho(930,90,26);brilho(860,210,11);brilho(210,250,9);
   const isc=isSet(e);if(isc){g.strokeStyle=OURO;g.lineWidth=6;g.strokeRect(18,18,W-36,H-36);g.lineWidth=1.5;g.strokeRect(32,32,W-64,H-64)}
-  const medalhaC=(n,x,y,r)=>{const cs=[['#ffe082','#c8931a'],['#f1f5f7','#8d9aa5'],['#f3b483','#9a5a2a']][n-1]||['#cfd8dc','#78909c'];const gr=g.createRadialGradient(x-r/3,y-r/3,2,x,y,r);gr.addColorStop(0,cs[0]);gr.addColorStop(1,cs[1]);
+  const medalhaC=(n,x,y,r)=>{if(MED[n-1]){const t=r*2.3;g.drawImage(MED[n-1],x-t/2,y-t/2-2,t,t);return}const cs=[['#ffe082','#c8931a'],['#f1f5f7','#8d9aa5'],['#f3b483','#9a5a2a']][n-1]||['#cfd8dc','#78909c'];const gr=g.createRadialGradient(x-r/3,y-r/3,2,x,y,r);gr.addColorStop(0,cs[0]);gr.addColorStop(1,cs[1]);
     g.fillStyle=gr;g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fill();g.fillStyle=NOITE;g.font=`400 ${Math.round(r*1.1)}px ${FN}`;g.textAlign='center';g.fillText(String(n),x,y+r*.38);g.textAlign='left'};
   const cabe=(t,max)=>{if(g.measureText(t).width<=max)return t;while(t.length>1&&g.measureText(t+'…').width>max)t=t.slice(0,-1);return t+'…'};
   const linhas=(t,max)=>{const out=[];let cur='';for(const w of t.split(/\s+/)){const nx=cur?cur+' '+w:w;if(g.measureText(nx).width>max&&cur){out.push(cur);cur=w}else cur=nx}if(cur)out.push(cur);return out};
-  const bolinhas=(t,x,y,r)=>{(t||[]).forEach((k,i)=>{g.fillStyle=css(k);g.beginPath();g.arc(x+r+i*(r*2+10),y,r,0,Math.PI*2);g.fill();g.strokeStyle='rgba(255,255,255,.35)';g.lineWidth=2;g.stroke()})};
+  const bolinhas=(t,x,y,r)=>{(t||[]).forEach((k,i)=>{const cx=x+r+i*(r*2+10),b=BRASAO[k];if(b){const h=r*2.3,w=h*36.7/42.4;g.drawImage(b,cx-w/2,y-h/2,w,h)}else{g.fillStyle=css(k);g.beginPath();g.arc(cx,y,r,0,Math.PI*2);g.fill()}})};
   const espaco=v=>{try{g.letterSpacing=v}catch{}};
   const centro=(t,y)=>{g.textAlign='center';g.fillText(t,W/2,y);g.textAlign='left'};
   // escudo inteiro, centralizado, com área de proteção
