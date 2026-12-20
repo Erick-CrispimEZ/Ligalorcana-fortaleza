@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manual de Marca · Lorcana TCG CE Fortaleza</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Marcellus+SC&family=Figtree:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Primárias */
+  --noite:#1F1752;      /* Noite Indigo */
+  --escudo:#122571;     /* Azul Escudo */
+  --ouro:#FBAB3C;       /* Ouro Iluminador */
+  /* Crepúsculo */
+  --anil:#1A2775;       /* Anil Estrelado */
+  --violeta:#7149A9;    /* Violeta Crepúsculo */
+  --rosa:#F17E9B;       /* Rosa Pôr do Sol */
+  --pessego:#FFB5A7;    /* Pêssego Iracema */
+  --azul-listra:#183498;/* Azul Listra */
+  /* Neutros */
+  --estelar:#F4F6FA;    /* Branco Estelar */
+  --prata:#D3D3DF;      /* Prata Lunar */
+  --abismo:#0E0B2B;     /* Abismo */
+  --papel:#FBF7F1;      /* Papel de Pergaminho */
+  --ceu:linear-gradient(180deg,#1A2775 0%,#4B3A9A 32%,#7149A9 50%,#F17E9B 78%,#FFB5A7 100%);
+  --f-titulo:'Marcellus SC','Marcellus',Georgia,serif;
+  --f-display:'Marcellus',Georgia,serif;
+  --f-texto:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --max:1120px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--f-texto);background:var(--abismo);color:var(--estelar);line-height:1.6;font-size:17px;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 32px}
+
+/* ---------- NAV ---------- */
+nav.toc{position:sticky;top:0;z-index:20;background:rgba(14,11,43,.88);backdrop-filter:blur(10px);border-bottom:1px solid rgba(251,171,60,.18)}
+nav.toc .wrap{display:flex;gap:22px;align-items:center;overflow-x:auto;height:56px;scrollbar-width:none}
+nav.toc .wrap::-webkit-scrollbar{display:none}
+nav.toc a{text-decoration:none;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--prata);white-space:nowrap;font-weight:600}
+nav.toc a:hover{color:var(--ouro)}
+nav.toc .mark{font-family:var(--f-titulo);color:var(--ouro);font-size:15px;letter-spacing:.08em;margin-right:8px;white-space:nowrap}
+
+/* ---------- CAPA ---------- */
+.capa{position:relative;min-height:92vh;display:grid;place-items:center;overflow:hidden;background:var(--noite);padding:80px 0}
+.capa::before{content:"";position:absolute;inset:0;background:var(--ceu);opacity:.55;mask-image:linear-gradient(180deg,#000 0%,#000 40%,transparent 100%);-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 40%,transparent 100%)}
+.capa::after{content:"";position:absolute;left:50%;bottom:-62vh;width:160vw;height:90vh;transform:translateX(-50%);border-radius:50%;background:radial-gradient(ellipse at 50% 0%,#183498 0%,var(--escudo) 35%,var(--noite) 70%)}
+.estrelas{position:absolute;inset:0;background-image:
+  radial-gradient(1.5px 1.5px at 12% 18%,#fff 50%,transparent 51%),
+  radial-gradient(1px 1px at 28% 8%,#fff 50%,transparent 51%),
+  radial-gradient(1.5px 1.5px at 72% 14%,#fff 50%,transparent 51%),
+  radial-gradient(1px 1px at 86% 26%,#fff 50%,transparent 51%),
+  radial-gradient(1px 1px at 58% 6%,#fff 50%,transparent 51%),
+  radial-gradient(1.5px 1.5px at 40% 22%,#fff 50%,transparent 51%),
+  radial-gradient(1px 1px at 92% 9%,#fff 50%,transparent 51%),
+  radial-gradient(1px 1px at 6% 34%,#fff 50%,transparent 51%);opacity:.8}
+.capa-conteudo{position:relative;z-index:2;text-align:center;display:flex;flex-direction:column;align-items:center;gap:28px}
+.capa-conteudo img{width:min(300px,62vw);filter:drop-shadow(0 30px 60px rgba(0,0,0,.45))}
+.eyebrow{font-size:13px;letter-spacing:.32em;text-transform:uppercase;color:var(--ouro);font-weight:700}
+.capa h1{font-family:var(--f-titulo);font-weight:400;font-size:clamp(40px,6vw,76px);line-height:1.02;letter-spacing:.02em}
+.capa .lema{font-family:var(--f-display);font-size:clamp(20px,2.4vw,28px);color:var(--pessego)}
+.capa .meta{font-size:13px;color:var(--prata);letter-spacing:.08em}
+
+/* ---------- SEÇÕES ---------- */
+section{padding:112px 0;position:relative}
+section.claro{background:var(--papel);color:var(--noite)}
+section.noite{background:var(--noite)}
+section.abismo{background:var(--abismo)}
+.sec-head{display:grid;grid-template-columns:120px 1fr;gap:24px;margin-bottom:56px;align-items:start}
+.sec-num{font-family:var(--f-titulo);font-size:64px;line-height:1;color:var(--ouro)}
+.claro .sec-num{color:#C9801A}
+.sec-head h2{font-family:var(--f-titulo);font-weight:400;font-size:clamp(34px,4vw,50px);line-height:1.08;letter-spacing:.02em}
+.sec-head p{margin-top:14px;max-width:680px;font-size:19px;opacity:.86}
+h3{font-family:var(--f-display);font-weight:400;font-size:26px;line-height:1.2;margin-bottom:12px}
+h4{font-size:13px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;margin-bottom:10px;color:var(--ouro)}
+.claro h4{color:#B06A0C}
+p+p{margin-top:12px}
+.muted{opacity:.75}
+.small{font-size:14px}
+.grid{display:grid;gap:24px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+.card{border-radius:18px;padding:28px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)}
+.claro .card{background:#fff;border:1px solid rgba(31,23,82,.08);box-shadow:0 1px 0 rgba(31,23,82,.04)}
+.divisor{display:flex;align-items:center;gap:14px;font-family:var(--f-titulo);letter-spacing:.24em;font-size:14px;color:var(--ouro)}
+.divisor::before,.divisor::after{content:"";height:1px;flex:1;background:currentColor;opacity:.6}
+hr.sutil{border:0;height:1px;background:rgba(255,255,255,.1);margin:56px 0}
+.claro hr.sutil{background:rgba(31,23,82,.1)}
+
+/* ---------- 01 ESSÊNCIA ---------- */
+.manifesto{font-family:var(--f-display);font-size:clamp(24px,2.8vw,34px);line-height:1.35;max-width:900px}
+.manifesto em{font-style:normal;color:#B06A0C}
+.pilares .card h3{font-size:22px}
+.pilares .ico{font-size:26px;margin-bottom:12px}
+
+/* ---------- 02 LOGO ---------- */
+.anatomia{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:center}
+.anatomia-fig{position:relative;max-width:420px;margin:0 auto}
+.pin{position:absolute;width:30px;height:30px;border-radius:50%;background:var(--ouro);color:var(--noite);font-weight:800;font-size:14px;display:grid;place-items:center;box-shadow:0 0 0 5px rgba(251,171,60,.25)}
+.anatomia ol{list-style:none;display:grid;gap:18px}
+.anatomia li{display:grid;grid-template-columns:38px 1fr;gap:14px}
+.anatomia li b.n{width:30px;height:30px;border-radius:50%;background:var(--ouro);color:var(--noite);display:grid;place-items:center;font-size:14px}
+.anatomia li strong{display:block;font-size:18px;margin-bottom:2px}
+.anatomia li span{opacity:.8;font-size:15.5px}
+
+.versoes .tile{border-radius:18px;aspect-ratio:1/1.05;display:grid;place-items:center;padding:28px;position:relative;overflow:hidden}
+.versoes .tile img{max-height:100%;width:auto}
+.versoes .legenda{margin-top:12px;font-size:14.5px}
+.versoes .legenda b{display:block;font-size:16px}
+
+/* ---------- 03 REGRAS ---------- */
+.respiro{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.respiro-box{position:relative;background:#fff;border-radius:18px;padding:48px;display:grid;place-items:center;
+  background-image:linear-gradient(rgba(31,23,82,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(31,23,82,.06) 1px,transparent 1px);background-size:20px 20px}
+.respiro-inner{position:relative;padding:36px;outline:2px dashed #E0479E;outline-offset:0}
+.respiro-inner img{width:180px}
+.respiro-inner .x{position:absolute;font-weight:800;color:#E0479E;font-size:14px;font-family:var(--f-display)}
+.tam{display:flex;align-items:flex-end;gap:28px;margin-top:8px}
+.tam div{text-align:center;font-size:13px}
+.tam img{margin:0 auto 8px}
+.nao .tile{border-radius:16px;aspect-ratio:1/1;display:grid;place-items:center;position:relative;overflow:hidden;background:var(--noite)}
+.nao .tile img{width:46%}
+.nao .tile::after{content:"✕";position:absolute;top:12px;right:12px;width:28px;height:28px;border-radius:50%;background:#E5484D;color:#fff;font-weight:800;display:grid;place-items:center;font-size:14px}
+.nao p{margin-top:10px;font-size:14.5px;line-height:1.45}
+.nao p b{display:block}
+.sim .tile::after{content:"✓";background:#2FA36B}
+
+/* ---------- 04 CORES ---------- */
+.swatch{border-radius:18px;overflow:hidden;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)}
+.swatch .cor{height:150px;padding:18px;display:flex;align-items:flex-end;font-family:var(--f-display);font-size:22px}
+.swatch .info{padding:16px 18px;font-size:13.5px;display:grid;gap:3px}
+.swatch .info code{font-family:ui-monospace,Consolas,monospace;font-size:13px;opacity:.85}
+.swatch .info .uso{opacity:.72;margin-top:6px;line-height:1.45}
+.prop{display:flex;height:64px;border-radius:14px;overflow:hidden;margin-top:18px}
+.prop div{display:grid;place-items:center;font-size:12.5px;font-weight:700;letter-spacing:.04em}
+.gradiente{height:180px;border-radius:18px;background:var(--ceu);display:flex;align-items:flex-end;justify-content:space-between;padding:20px;font-size:13px;font-weight:600}
+.gradiente span{background:rgba(14,11,43,.55);padding:4px 10px;border-radius:99px}
+.tintas{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.tinta{text-align:center;font-size:13px}
+.tinta i{display:block;width:100%;aspect-ratio:1;border-radius:50%;margin-bottom:10px;border:3px solid rgba(255,255,255,.18);box-shadow:inset 0 -10px 20px rgba(0,0,0,.25)}
+.contraste{width:100%;border-collapse:collapse;font-size:15px}
+.contraste td,.contraste th{padding:12px 14px;border-bottom:1px solid rgba(255,255,255,.08);text-align:left}
+.contraste th{font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.7}
+.amostra{display:inline-block;padding:6px 14px;border-radius:8px;font-weight:700}
+.tag{display:inline-block;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:800;letter-spacing:.04em}
+.tag.ok{background:rgba(47,163,107,.18);color:#5FD39A}
+.tag.decor{background:rgba(229,72,77,.18);color:#FF8C8F}
+
+/* ---------- 05 TIPO ---------- */
+.especime{border-radius:18px;padding:40px;background:#fff}
+.especime .grande{font-size:120px;line-height:1;color:var(--noite)}
+.especime .alfabeto{font-size:22px;letter-spacing:.04em;margin-top:18px;color:var(--noite);word-break:break-all}
+.escala{display:grid;gap:0}
+.escala .linha{display:grid;grid-template-columns:200px 1fr;align-items:baseline;gap:24px;padding:18px 0;border-bottom:1px solid rgba(31,23,82,.1)}
+.escala .linha .spec{font-size:13px;opacity:.7;line-height:1.4}
+
+/* ---------- 06 ELEMENTOS ---------- */
+.el{border-radius:18px;height:220px;position:relative;overflow:hidden;background:var(--noite)}
+.el-arco::before{content:"";position:absolute;width:300px;height:300px;left:50%;top:40px;transform:translateX(-50%);border-radius:50%;border:2px solid transparent;border-top-color:rgba(255,255,255,.85);border-left-color:rgba(255,255,255,.5);filter:drop-shadow(0 0 6px #fff) drop-shadow(0 0 14px var(--rosa));rotate:-20deg}
+.el-arco::after{content:"✦";position:absolute;left:calc(50% + 62px);top:36px;color:#fff;font-size:28px;text-shadow:0 0 12px #fff,0 0 24px var(--pessego)}
+.el-listras{background:repeating-linear-gradient(90deg,#183498 0 22px,#122571 22px 44px)}
+.el-listras::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--noite) 0%,transparent 55%)}
+.el-cupula{background:var(--ceu)}
+.el-cupula::after{content:"";position:absolute;left:50%;bottom:-210px;width:560px;height:320px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(ellipse at 50% 0%,#183498,#122571 50%,var(--noite))}
+.el-moldura{display:grid;place-items:center}
+.el-moldura .m{width:150px;height:180px;border:6px solid var(--ouro);border-radius:14px 14px 50% 50% / 14px 14px 32% 32%;box-shadow:inset 0 0 0 5px var(--noite),inset 0 0 0 7px rgba(251,171,60,.4);background:var(--ceu)}
+.el-faixa{display:grid;place-items:center;padding:0 30px}
+.el-faixa .divisor{width:100%;font-size:18px}
+.el-brilho{background:radial-gradient(circle at 30% 40%,rgba(255,181,167,.35),transparent 40%),var(--noite)}
+.el-brilho span{position:absolute;color:#fff;text-shadow:0 0 10px #fff,0 0 22px var(--ouro)}
+
+/* ---------- 07 VOZ ---------- */
+.arquetipo{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center}
+.arquetipo .card{background:var(--noite);color:var(--estelar);border:0}
+.slider{margin:20px 0}
+.slider .rot{display:flex;justify-content:space-between;font-size:14px;font-weight:700;margin-bottom:8px}
+.slider .trilho{height:8px;border-radius:99px;background:rgba(31,23,82,.12);position:relative}
+.slider .trilho b{position:absolute;top:50%;width:22px;height:22px;border-radius:50%;background:var(--ouro);border:4px solid var(--noite);transform:translate(-50%,-50%)}
+.traco{display:grid;grid-template-columns:260px 1fr 1fr;gap:0;border-top:1px solid rgba(31,23,82,.12)}
+.traco>div{padding:22px 20px 22px 0}
+.traco .nome h3{font-size:24px;margin-bottom:6px}
+.traco .nome p{font-size:15px;opacity:.78}
+.fala{font-size:15.5px;line-height:1.5;border-radius:14px;padding:16px 18px;margin-right:12px}
+.fala.sim{background:rgba(47,163,107,.1);border-left:4px solid #2FA36B}
+.fala.nao{background:rgba(229,72,77,.08);border-left:4px solid #E5484D}
+.fala small{display:block;font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;margin-bottom:6px;opacity:.7}
+table.contexto{width:100%;border-collapse:collapse;font-size:15.5px;background:#fff;border-radius:18px;overflow:hidden}
+table.contexto th{background:var(--noite);color:var(--estelar);text-align:left;padding:14px 18px;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+table.contexto td{padding:16px 18px;border-bottom:1px solid rgba(31,23,82,.08);vertical-align:top;line-height:1.5}
+table.contexto td:first-child{font-weight:700;width:190px}
+table.contexto td:nth-child(2){width:220px;opacity:.8}
+table.contexto td:last-child{font-style:italic}
+.reescrita{display:grid;grid-template-columns:1fr 40px 1fr;align-items:stretch;gap:0;margin-bottom:18px}
+.reescrita .seta{display:grid;place-items:center;font-size:22px;color:#B06A0C}
+.reescrita .fala{margin:0}
+
+/* ---------- 08 ESCRITA ---------- */
+.lista-palavras{display:flex;flex-wrap:wrap;gap:8px}
+.lista-palavras span{padding:7px 14px;border-radius:99px;font-size:14.5px;font-weight:600}
+.usar span{background:rgba(47,163,107,.12);color:#1F7A4E}
+.evitar span{background:rgba(229,72,77,.1);color:#B3262B}
+.evitar span em{font-style:normal;opacity:.65;font-weight:500}
+.legenda-modelo{background:var(--noite);color:var(--estelar);border-radius:18px;padding:28px 30px;font-size:15.5px;line-height:1.65;white-space:pre-line}
+.legenda-modelo .ph{color:var(--ouro)}
+.emojis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.emojis div{background:#fff;border-radius:12px;padding:12px 14px;font-size:14.5px;border:1px solid rgba(31,23,82,.08)}
+.emojis div b{font-size:20px;margin-right:6px}
+
+/* ---------- 09 APLICAÇÕES ---------- */
+.apps{display:grid;grid-template-columns:1.05fr .62fr .9fr;gap:28px;align-items:start}
+.mock-label{margin-top:12px;font-size:14px;opacity:.8}
+.mock-label b{display:block;opacity:1;font-size:15px;color:var(--estelar)}
+.post{aspect-ratio:4/5;border-radius:14px;overflow:hidden;position:relative;background:var(--noite);display:flex;flex-direction:column;box-shadow:0 30px 60px rgba(0,0,0,.4)}
+.post .topo{flex:0 0 52%;background:var(--ceu);position:relative;display:grid;place-items:center}
+.post .topo::after{content:"";position:absolute;left:50%;bottom:-90px;width:150%;height:180px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(ellipse at 50% 0%,#183498,var(--escudo) 45%,var(--noite) 75%)}
+.post .topo img{width:28%;position:relative;z-index:2;margin-top:-16px;filter:drop-shadow(0 10px 20px rgba(0,0,0,.35))}
+.post .corpo{position:relative;z-index:3;padding:0 8% 7%;text-align:center;display:flex;flex-direction:column;gap:10px;align-items:center;margin-top:-6%}
+.post .kicker{font-size:11px;letter-spacing:.3em;font-weight:800;color:var(--ouro)}
+.post .titulo{font-family:var(--f-titulo);font-size:clamp(26px,3vw,38px);line-height:1;letter-spacing:.02em}
+.post .infos{display:flex;gap:14px;font-size:12.5px;font-weight:600;color:var(--prata);flex-wrap:wrap;justify-content:center}
+.post .cta{margin-top:6px;background:var(--ouro);color:var(--noite);font-weight:800;font-size:12.5px;padding:9px 18px;border-radius:99px;letter-spacing:.04em}
+.post .rodape{position:absolute;bottom:12px;left:0;right:0;text-align:center;font-size:10px;letter-spacing:.16em;color:var(--prata);opacity:.7;z-index:3}
+.story{aspect-ratio:9/16;border-radius:18px;overflow:hidden;position:relative;background:linear-gradient(180deg,var(--noite) 0%,#2A1E66 60%,var(--violeta) 100%);padding:14% 9% 0;box-shadow:0 30px 60px rgba(0,0,0,.4);display:flex;flex-direction:column;gap:10px}
+.story::after{content:"";position:absolute;inset:auto 0 0 0;height:30%;background:repeating-linear-gradient(90deg,rgba(24,52,152,.55) 0 14px,rgba(18,37,113,.55) 14px 28px);mask-image:linear-gradient(transparent,#000);-webkit-mask-image:linear-gradient(transparent,#000)}
+.story img.mini{width:22%;margin:0 auto 4px}
+.story .kicker{font-size:9.5px;letter-spacing:.28em;font-weight:800;color:var(--ouro);text-align:center}
+.story .titulo{font-family:var(--f-titulo);font-size:24px;text-align:center;line-height:1;margin-bottom:8px}
+.story ol{list-style:none;display:grid;gap:6px;position:relative;z-index:2}
+.story li{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.08);border-radius:9px;padding:6px 9px;font-size:11px}
+.story li b{font-family:var(--f-display);color:var(--ouro);width:16px}
+.story li i{margin-left:auto;font-style:normal;display:flex;gap:3px}
+.story li i u{width:9px;height:9px;border-radius:50%;display:block}
+.story li:first-child{background:rgba(251,171,60,.16);border-color:rgba(251,171,60,.5)}
+.boas{display:grid;gap:28px}
+.boas-post{aspect-ratio:1/1;border-radius:14px;overflow:hidden;position:relative;background:var(--papel);color:var(--noite);padding:9%;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 30px 60px rgba(0,0,0,.4)}
+.boas-post::before{content:"";position:absolute;right:-30%;top:-30%;width:90%;aspect-ratio:1;border-radius:50%;background:var(--ceu);opacity:.9}
+.boas-post .t{position:relative;font-family:var(--f-titulo);font-size:clamp(24px,2.6vw,32px);line-height:1.05;max-width:70%}
+.boas-post .t em{font-style:normal;color:#B06A0C}
+.boas-post p{position:relative;font-size:13px;max-width:66%;line-height:1.45}
+.boas-post img{position:absolute;right:8%;bottom:8%;width:20%}
+.perfil{display:flex;align-items:center;gap:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:16px}
+.avatar{width:76px;height:76px;border-radius:50%;background:var(--noite);display:grid;place-items:center;border:2px solid var(--ouro);overflow:hidden;flex:none}
+.avatar img{width:62%}
+.perfil .bio{font-size:13px;line-height:1.45}
+.perfil .bio b{font-size:15px;display:block}
+
+/* ---------- 10 FOTO ---------- */
+.fotos{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.foto{aspect-ratio:4/5;border-radius:14px;position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:14px;font-size:13.5px;font-weight:600}
+.foto span{position:relative;z-index:2;background:rgba(14,11,43,.6);padding:5px 10px;border-radius:8px;backdrop-filter:blur(4px)}
+.f1{background:radial-gradient(circle at 60% 35%,#F7C27A,transparent 45%),radial-gradient(circle at 30% 70%,#8E5BB8,transparent 50%),#2A1E66}
+.f2{background:radial-gradient(circle at 50% 45%,#FFD7B0,transparent 30%),linear-gradient(160deg,#7149A9,#1F1752)}
+.f3{background:linear-gradient(180deg,#FFB5A7 0%,#F17E9B 35%,#7149A9 70%,#1F1752 100%)}
+.f4{background:radial-gradient(circle at 50% 30%,rgba(251,171,60,.8),transparent 35%),linear-gradient(180deg,#122571,#0E0B2B)}
+
+/* ---------- 11 DISNEY ---------- */
+.aviso{border:1px solid rgba(251,171,60,.4);background:rgba(251,171,60,.06);border-radius:18px;padding:28px 30px}
+.disclaimer{font-family:ui-monospace,Consolas,monospace;font-size:14px;background:var(--abismo);border-radius:12px;padding:16px 18px;margin-top:14px;color:var(--prata);line-height:1.55}
+ul.check{list-style:none;display:grid;gap:12px}
+ul.check li{position:relative;padding-left:30px;font-size:16px;line-height:1.5}
+ul.check li::before{content:"✦";position:absolute;left:4px;top:0;color:var(--ouro);font-size:16px;line-height:1.5}
+.claro ul.check li::before{color:#C9801A}
+
+/* ---------- 12 CHECKLIST / TOKENS ---------- */
+.checklist label{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:1px solid rgba(31,23,82,.1);font-size:16.5px;cursor:pointer}
+.checklist input{width:20px;height:20px;accent-color:var(--noite);margin-top:3px;flex:none}
+pre.tokens{background:var(--abismo);color:#E9E6FF;border-radius:18px;padding:26px 28px;font-size:13.5px;line-height:1.6;overflow:auto;font-family:ui-monospace,Consolas,monospace}
+pre.tokens .c{color:#8C86B8}
+pre.tokens .v{color:var(--ouro)}
+
+footer{background:var(--abismo);padding:64px 0;text-align:center;border-top:1px solid rgba(251,171,60,.15)}
+footer img{width:72px;margin:0 auto 18px}
+footer p{font-size:13px;color:var(--prata);opacity:.8}
+
+@media (max-width:900px){
+  .g3,.g4{grid-template-columns:repeat(2,1fr)}
+  .anatomia,.respiro,.arquetipo,.apps{grid-template-columns:1fr}
+  .traco{grid-template-columns:1fr}
+  .traco>div{padding:12px 0}
+  .tintas{grid-template-columns:repeat(3,1fr)}
+  .fotos{grid-template-columns:repeat(2,1fr)}
+  .sec-head{grid-template-columns:1fr;gap:8px}
+  .escala .linha{grid-template-columns:1fr}
+  table.contexto td:nth-child(2),table.contexto th:nth-child(2){display:none}
+  .reescrita{grid-template-columns:1fr}
+  .reescrita .seta{rotate:90deg;padding:6px 0}
+  .emojis{grid-template-columns:repeat(2,1fr)}
+  .especime .grande{font-size:80px}
+}
+@media (max-width:560px){
+  .g2,.g3,.g4{grid-template-columns:1fr}
+  .wrap{padding:0 20px}
+  section{padding:80px 0}
+}
+@media print{
+  nav.toc{display:none}
+  section{break-inside:avoid-page;padding:56px 0}
+  body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+
+<nav class="toc"><div class="wrap">
+  <a href="./" style="color:var(--ouro)">← Painel</a>
+  <span class="mark">Manual de Marca</span>
+  <a href="#essencia">Essência</a>
+  <a href="#logo">Logo</a>
+  <a href="#regras">Regras</a>
+  <a href="#cores">Cores</a>
+  <a href="#tipografia">Tipografia</a>
+  <a href="#elementos">Elementos</a>
+  <a href="#voz">Tom de voz</a>
+  <a href="#escrita">Escrita</a>
+  <a href="#aplicacoes">Aplicações</a>
+  <a href="#fotografia">Fotografia</a>
+  <a href="#disney">Marca Disney</a>
+  <a href="#checklist">Checklist</a>
+</div></nav>
+
+<!-- ================= CAPA ================= -->
+<header class="capa">
+  <div class="estrelas"></div>
+  <div class="capa-conteudo">
+    <span class="eyebrow">Manual de Marca · v1.0</span>
+    <img src="assets/logo-escudo.png" alt="Escudo Disney Lorcana TCG CE Fortaleza">
+    <h1>Lorcana TCG CE<br>Fortaleza</h1>
+    <p class="lema">A magia tem sotaque.</p>
+    <p class="meta">Comunidade de jogadores de Disney Lorcana em Fortaleza · Ceará · Dezembro de 2026</p>
+  </div>
+</header>
+
+<!-- ================= 01 ESSÊNCIA ================= -->
+<section class="claro" id="essencia"><div class="wrap">
+  <div class="sec-head">
+    <div class="sec-num">01</div>
+    <div>
+      <h2>Essência da marca</h2>
+      <p>Antes de cor e fonte, o que a gente é. Tudo o que publicamos precisa caber nestas linhas.</p>
+    </div>
+  </div>
+
+  <p class="manifesto">Somos a mesa onde Fortaleza se encontra para jogar Disney Lorcana. Aqui, quem nunca embaralhou um deck senta ao lado de quem já foi pra torneio grande, e os dois saem <em>Iluminadores</em>. A gente leva a sério a competição, mas leva mais a sério as pessoas. Porque a magia é da Disney, mas o sotaque é nosso.</p>
+
+  <hr class="sutil">
+
+  <div class="grid g3">
+    <div class="card"><h4>Propósito</h4><p>Reunir, ensinar e fazer crescer a comunidade de Disney Lorcana em Fortaleza e no Ceará.</p></div>
+    <div class="card"><h4>Promessa</h4><p>Em qualquer evento nosso, você será bem recebido, vai entender o que está acontecendo e vai querer voltar.</p></div>
+    <div class="card"><h4>Para quem falamos</h4><p>Jogadores competitivos, jogadores casuais, colecionadores, fãs da Disney curiosos com o jogo e lojas parceiras.</p></div>
+  </div>
+
+  <h4 style="margin-top:56px">Pilares</h4>
+  <div class="grid g4 pilares">
+    <div class="card"><div class="ico">🤝</div><h3>Comunidade</h3><p class="small muted">As pessoas vêm antes do resultado. Todo post reforça que tem lugar na mesa.</p></div>
+    <div class="card"><div class="ico">✨</div><h3>Encanto</h3><p class="small muted">O universo Disney é nossa matéria-prima. Falamos com brilho no olho.</p></div>
+    <div class="card"><div class="ico">🌅</div><h3>Raiz cearense</h3><p class="small muted">Pôr do sol, praia, humor e sotaque. Somos de Fortaleza e isso aparece.</p></div>
+    <div class="card"><div class="ico">🏆</div><h3>Jogo limpo</h3><p class="small muted">Competimos com respeito, regras claras e celebração de todos que jogaram.</p></div>
+  </div>
+</div></section>
+
+<!-- ================= 02 LOGO ================= -->
+<section class="noite" id="logo"><div class="wrap">
+  <div class="sec-head">
+    <div class="sec-num">02</div>
+    <div>
+      <h2>O escudo</h2>
+      <p>O logo tem forma de escudo de time: quem joga com a gente veste a camisa. Cada parte tem um papel.</p>
+    </div>
+  </div>
+
+  <div class="anatomia">
+    <div class="anatomia-fig">
+      <img src="assets/logo-escudo.png" alt="Anatomia do escudo">
+      <span class="pin" style="top:3%;left:44%">1</span>
+      <span class="pin" style="top:10%;left:65%">2</span>
+      <span class="pin" style="top:34%;left:6%">3</span>
+      <span class="pin" style="top:49%;left:78%">4</span>
+      <span class="pin" style="top:62%;left:4%">5</span>
+      <span class="pin" style="top:88%;left:47%">6</span>
+    </div>
+    <ol>
+      <li><b class="n">1</b><div><strong>Moldura dourada</strong><span>O contorno em Ouro Iluminador fecha o escudo e é o elemento mais reconhecível. Nunca removemos nem trocamos sua cor.</span></div></li>
+      <li><b class="n">2</b><div><strong>Arco de luz e estrela</strong><span>O rastro de magia que dá vida à cena. Vira elemento gráfico próprio (veja a seção 06).</span></div></li>
+      <li><b class="n">3</b><div><strong>Céu de crepúsculo</strong><span>Do anil ao pêssego: é o pôr do sol de Fortaleza encontrando o céu mágico de Lorcana. Daqui sai a nossa paleta secundária.</span></div></li>
+      <li><b class="n">4</b><div><strong>Silhueta sobre a cúpula</strong><span>A figura no alto do mundo representa o Iluminador, quem invoca a magia. A cúpula azul é o "chão" onde a comunidade se apoia.</span></div></li>
+      <li><b class="n">5</b><div><strong>Bloco de assinatura</strong><span>Disney Lorcana + "TCG CE" + FORTALEZA. Diz o jogo, o estado e a cidade, nessa ordem.</span></div></li>
+      <li><b class="n">6</b><div><strong>Listras verticais</strong><span>Herança dos escudos de clubes de futebol. Reforça o espírito de time e vira textura nos nossos layouts.</span></div></li>
+    </ol>
+  </div>
+
+  <hr class="sutil">
+
+  <h4>Versões e fundos aprovados</h4>
+  <p class="muted" style="max-width:720px;margin-bottom:28px">Hoje o logo existe como imagem (PNG). Por isso ele só funciona bem em fundos que deixem a moldura dourada visível. Fundos escuros são o padrão.</p>
+  <div class="grid g4 versoes">
+    <div><div class="tile" style="background:var(--noite)"><img src="assets/logo-escudo.png" alt=""></div><p class="legenda"><b>Principal</b>Sobre Noite Indigo. Use sempre que possível.</p></div>
+    <div><div class="tile" style="background:var(--escudo)"><img src="assets/logo-escudo.png" alt=""></div><p class="legenda"><b>Azul Escudo</b>Alternativa para banners e capas.</p></div>
+    <div><div class="tile" style="background:var(--ceu)"><img src="assets/logo-escudo.png" alt=""></div><p class="legenda"><b>Céu de crepúsculo</b>Peças de destaque e campanhas.</p></div>
+    <div><div class="tile" style="background:var(--papel)"><img src="assets/logo-escudo.png" alt=""></div><p class="legenda"><b>Papel claro</b>Permitido, com bastante respiro. Bom para impressos.</p></div>
+  </div>
+</div></section>
+
+<!-- ================= 03 REGRAS ================= -->
+<section class="claro" id="regras"><div class="wrap">
+  <div class="sec-head">
+    <div class="sec-num">03</div>
+    <div>
+      <h2>Regras de uso do logo</h2>
+      <p>Proteger o escudo é o que faz ele ser reconhecido de longe, no feed ou na camisa.</p>
+    </div>
+  </div>
+
+  <div class="respiro">
+    <div class="respiro-box">
+      <div class="respiro-inner">
+        <span class="x" style="top:6px;left:50%;transform:translateX(-50%)">x</span>
+        <span class="x" style="bottom:6px;left:50%;transform:translateX(-50%)">x</span>
+        <span class="x" style="left:10px;top:50%;transform:translateY(-50%)">x</span>
+        <span class="x" style="right:10px;top:50%;transform:translateY(-50%)">x</span>
+        <img src="assets/logo-escudo.png" alt="Área de proteção">
+      </div>
+    </div>
+    <div>
+      <h3>Área de proteção</h3>
+      <p>Deixe um espaço livre ao redor do escudo igual a <b>x = 1/5 da largura do escudo</b>. Nada entra nessa área: texto, foto, borda da tela ou outro logo.</p>
+      <h3 style="margin-top:32px">Tamanho mínimo</h3>
+      <p>Abaixo disso, "FORTALEZA" e "TCG CE" deixam de ser legíveis.</p>
+      <div class="tam">
+        <div><img src="assets/logo-escudo.png" style="width:96px" alt="">Digital<br><b>96 px de largura</b></div>
+        <div><img src="assets/logo-escudo.png" style="width:72px" alt="">Impresso<br><b>25 mm de largura</b></div>
+        <div><div class="avatar" style="width:48px;height:48px;margin:0 auto 8px;border-width:1.5px"><img src="assets/logo-escudo.png" alt=""></div>Avatar<br><b>só o escudo, centralizado</b></div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="sutil">
+
+  <h4>Não faça</h4>
+  <div class="grid g4 nao" style="margin-top:20px">
+    <div><div class="tile"><img src="assets/logo-escudo.png" style="transform:scaleX(1.45)" alt=""></div><p><b>Não distorça</b>Sempre redimensione proporcionalmente (segure Shift).</p></div>
+    <div><div class="tile"><img src="assets/logo-escudo.png" style="transform:rotate(-18deg)" alt=""></div><p><b>Não gire</b>O escudo fica sempre em pé.</p></div>
+    <div><div class="tile"><img src="assets/logo-escudo.png" style="filter:hue-rotate(150deg) saturate(1.4)" alt=""></div><p><b>Não troque as cores</b>Nem filtros, nem "versão do mês".</p></div>
+    <div><div class="tile"><img src="assets/logo-escudo.png" style="filter:drop-shadow(0 0 18px #0ff) drop-shadow(8px 8px 0 #f0f)" alt=""></div><p><b>Não aplique efeitos</b>Sem sombras, brilhos externos ou contornos.</p></div>
+    <div><div class="tile" style="background:repeating-linear-gradient(45deg,#F17E9B 0 14px,#FBAB3C 14px 28px,#2A8934 28px 42px)"><img src="assets/logo-escudo.png" alt=""></div><p><b>Não use fundo poluído</b>Fotos e padrões precisam de uma camada escura por cima.</p></div>
+    <div><div class="tile" style="background:var(--ouro)"><img src="assets/logo-escudo.png" alt=""></div><p><b>Não use sobre dourado</b>A moldura some e o escudo perde a forma.</p></div>
+    <div><div class="tile" style="align-items:start"><img src="assets/logo-escudo.png" style="width:90%;margin-top:-30%" alt=""></div><p><b>Não corte o escudo</b>Ele aparece sempre inteiro, com a ponta de baixo.</p></div>
+    <div><div class="tile" style="flex-direction:column;gap:6px"><img src="assets/logo-escudo.png" style="width:34%" alt=""><span style="font-family:Comic Sans MS,cursive;color:#0f0;font-size:15px">Lorcana Fortal!!</span></div><p><b>Não recrie o nome</b>Não escreva o nome da comunidade com outra fonte ao lado do escudo.</p></div>
+  </div>
+</div></section>
+
+<!-- ================= 04 CORES ================= -->
+<section class="noite" id="cores"><div class="wrap">
+  <div class="sec-head">
+    <div class="sec-num">04</div>
+    <div>
+      <h2>Cores</h2>
+      <p>Todas tiradas do próprio escudo. A noite domina, o ouro ilumina e o crepúsculo dá emoção.</p>
+    </div>
+  </div>
+
+  <h4>Primárias</h4>
+  <div class="grid g3">
+    <div class="swatch"><div class="cor" style="background:#1F1752;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)">Noite Indigo</div><div class="info"><code>HEX #1F1752</code><code>RGB 31 · 23 · 82</code><span class="uso">Fundo padrão de tudo. É a cor que mais aparece.</span></div></div>
+    <div class="swatch"><div class="cor" style="background:#122571">Azul Escudo</div><div class="info"><code>HEX #122571</code><code>RGB 18 · 37 · 113</code><span class="uso">Blocos, cards, faixas e a cúpula dos layouts.</span></div></div>
+    <div class="swatch"><div class="cor" style="background:#FBAB3C;color:#1F1752">Ouro Iluminador</div><div class="info"><code>HEX #FBAB3C</code><code>RGB 251 · 171 · 60</code><span class="uso">Destaques, botões, números, divisores. Use com moderação.</span></div></div>
+  </div>
+
+  <h4 style="margin-top:40px">Crepúsculo (secundárias)</h4>
+  <div class="grid g4">
+    <div class="swatch"><div class="cor" style="background:#1A2775">Anil</div><div class="info"><code>#1A2775</code><span class="uso">Topo do céu, gradientes.</span></div></div>
+    <div class="swatch"><div class="cor" style="background:#7149A9">Violeta</div><div class="info"><code>#7149A9</code><span class="uso">Transições, fundos de story.</span></div></div>
+    <div class="swatch"><div class="cor" style="background:#F17E9B;color:#1F1752">Rosa Pôr do Sol</div><div class="info"><code>#F17E9B</code><span class="uso">Acentos emocionais, brilhos.</span></div></div>
+    <div class="swatch"><div class="cor" style="background:#FFB5A7;color:#1F1752">Pêssego Iracema</div><div class="info"><code>#FFB5A7</code><span class="uso">Horizonte, frases de efeito.</span></div></div>
+  </div>
+
+  <h4 style="margin-top:40px">Neutras</h4>
+  <div class="grid g4">
+    <div class="swatch"><div class="cor" style="background:#F4F6FA;color:#1F1752">Branco Estelar</div><div class="info"><code>#F4F6FA</code><span class="uso">Texto sobre fundos escuros.</span></div></div>
+    <div class="swatch"><div class="cor" style="background:#D3D3DF;color:#1F1752">Prata Lunar</div><div class="info"><code>#D3D3DF</code><span class="uso">Textos de apoio, legendas.</span></div></div>
+    <div class="swatch"><div class="cor" style="background:#FBF7F1;color:#1F1752">Pergaminho</div><div class="info"><code>#FBF7F1</code><span class="uso">Fundo claro para peças informativas.</span></div></div>
+    <div class="swatch"><div class="cor" style="background:#0E0B2B;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)">Abismo</div><div class="info"><code>#0E0B2B</code><span class="uso">Sombras, rodapés, camada sobre fotos.</span></div></div>
+  </div>
+
+  <h4 style="margin-top:40px">Proporção de uso</h4>
+  <div class="prop">
+    <div style="flex:60;background:#1F1752;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)">60% Noite</div>
+    <div style="flex:20;background:#122571">20% Azul</div>
+    <div style="flex:10;background:linear-gradient(90deg,#7149A9,#F17E9B,#FFB5A7);color:#1F1752">10% Crepúsculo</div>
+    <div style="flex:10;background:#FBAB3C;color:#1F1752">10% Ouro</div>
+  </div>
+
+  <div class="grid g2" style="margin-top:40px">
+    <div>
+      <h4>Gradiente assinatura: "Céu de Iracema"</h4>
+      <div class="gradiente"><span>#1A2775</span><span>#7149A9</span><span>#F17E9B</span><span>#FFB5A7</span></div>
+      <p class="small muted" style="margin-top:12px">Sempre de cima para baixo, do anil ao pêssego, como no escudo. Nunca inverta (pêssego em cima).</p>
+    </div>
+    <div>
+      <h4>Cores das tintas (conteúdo de jogo)</h4>
+      <div class="tintas">
+        <div class="tinta"><i style="background:#F4B400"></i>Âmbar</div>
+        <div class="tinta"><i style="background:#7B3F8E"></i>Ametista</div>
+        <div class="tinta"><i style="background:#2E8B3A"></i>Esmeralda</div>
+        <div class="tinta"><i style="background:#C8102E"></i>Rubi</div>
+        <div class="tinta"><i style="background:#0A7BC2"></i>Safira</div>
+        <div class="tinta"><i style="background:#8C96A3"></i>Aço</div>
+      </div>
+      <p class="small muted" style="margin-top:14px">Valores aproximados. Use <b>só</b> para identificar decks e tintas (listas de Top 8, análise de meta, tier lists). Nunca como cor de fundo de peça ou da marca.</p>
+    </div>
+  </div>
+
+  <h4 style="margin-top:48px">Contraste (acessibilidade)</h4>
+  <table class="contraste">
+    <tr><th>Combinação</th><th>Contraste</th><th>Uso</th></tr>
+    <tr><td><span class="amostra" style="background:#1F1752;color:#F4F6FA;box-shadow:inset 0 0 0 1px rgba(255,255,255,.15)">Branco Estelar sobre Noite</span></td><td>14,9 : 1</td><td><span class="tag ok">Qualquer texto</span></td></tr>
+    <tr><td><span class="amostra" style="background:#1F1752;color:#FBAB3C;box-shadow:inset 0 0 0 1px rgba(255,255,255,.15)">Ouro sobre Noite</span></td><td>8,3 : 1</td><td><span class="tag ok">Qualquer texto</span></td></tr>
+    <tr><td><span class="amostra" style="background:#FBAB3C;color:#122571">Azul Escudo sobre Ouro</span></td><td>7,1 : 1</td><td><span class="tag ok">Botões e selos</span></td></tr>
+    <tr><td><span class="amostra" style="background:#1F1752;color:#F17E9B;box-shadow:inset 0 0 0 1px rgba(255,255,255,.15)">Rosa sobre Noite</span></td><td>6,3 : 1</td><td><span class="tag ok">Destaques curtos</span></td></tr>
+    <tr><td><span class="amostra" style="background:#1F1752;color:#7149A9;box-shadow:inset 0 0 0 1px rgba(255,255,255,.15)">Violeta sobre Noite</span></td><td>2,5 : 1</td><td><span class="tag decor">Só decoração, nunca texto</span></td></tr>
+  </table>
+</div></section>
+
+<!-- ================= 05 TIPOGRAFIA ================= -->
+<section class="claro" id="tipografia"><div class="wrap">
+  <div class="sec-head">
+    <div class="sec-num">05</div>
+    <div>
+      <h2>Tipografia</h2>
+      <p>Duas famílias gratuitas do Google Fonts: uma com cara de lenda para títulos, outra moderna e legível para todo o resto.</p>
+    </div>
+  </div>
+
+  <div class="grid g2">
+    <div class="especime">
+      <h4>Títulos · Marcellus SC</h4>
+      <div class="grande" style="font-family:var(--f-titulo)">Aa</div>
+      <div class="alfabeto" style="font-family:var(--f-titulo)">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>0123456789 · ÁÃÇÉÊÍÓÕÚ</div>
+      <p class="small muted" style="margin-top:18px">Serifa clássica com traço aberto, parente do "FORTALEZA" do escudo. Use em caixa alta, com espaçamento levemente aberto (+2%). Só em títulos curtos: no máximo 6 palavras.</p>
+    </div>
+    <div class="especime">
+      <h4>Texto · Figtree</h4>
+      <div class="grande" style="font-family:var(--f-texto);font-weight:700">Aa</div>
+      <div class="alfabeto" style="font-family:var(--f-texto)">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz 0123456789</div>
+      <p class="small muted" style="margin-top:18px">Sem serifa, amigável e muito legível no celular. Pesos: Regular 400, Semibold 600 e Extrabold 800 (para rótulos curtos em caixa alta).</p>
+    </div>
+  </div>
+
+  <h4 style="margin-top:56px">Hierarquia para post 1080 × 1350</h4>
+  <div class="escala">
+    <div class="linha"><div class="spec">Título<br>Marcellus SC · 96–120 px</div><div style="font-family:var(--f-titulo);font-size:52px;line-height:1">Liga de Sábado</div></div>
+    <div class="linha"><div class="spec">Subtítulo<br>Marcellus · 48–56 px</div><div style="font-family:var(--f-display);font-size:30px">Formato Core Constructed</div></div>
+    <div class="linha"><div class="spec">Rótulo / kicker<br>Figtree 800 · 28 px · caixa alta · +30% espaçamento</div><div style="font-weight:800;letter-spacing:.3em;font-size:14px;color:#B06A0C">INSCRIÇÕES ABERTAS</div></div>
+    <div class="linha"><div class="spec">Informação<br>Figtree 600 · 34–40 px</div><div style="font-weight:600;font-size:20px">Sábado, 15h · Loja Parceira · R$ 20</div></div>
+    <div class="linha"><div class="spec">Rodapé<br>Figtree 400 · 24 px</div><div style="font-size:14px;opacity:.75">@lorcanafortaleza · Comunidade independente de jogadores</div></div>
+  </div>
+  <p class="small muted" style="margin-top:18px">Sem Google Fonts à mão (Canva, celular)? Use <b>Cinzel</b> para títulos e <b>Montserrat</b> ou <b>Poppins</b> para texto. São as substitutas aprovadas.</p>
+</div></section>
+
+<!-- ================= 06 ELEMENTOS ================= -->
+<section class="abismo" id="elementos"><div class="wrap">
+  <div class="sec-head">
+    <div class="sec-num">06</div>
+    <div>
+      <h2>Elementos gráficos</h2>
+      <p>Pedaços do escudo que viram linguagem visual. Com eles, uma peça é reconhecível mesmo quando o logo está pequeno.</p>
+    </div>
+  </div>
+  <div class="grid g3">
+    <div><div class="el el-arco"></div><h3 style="margin-top:16px;font-size:21px">Arco de luz</h3><p class="small muted">Rastro curvo e brilhante com uma estrela na ponta. Use para "abraçar" um título ou uma carta em destaque.</p></div>
+    <div><div class="el el-cupula"></div><h3 style="margin-top:16px;font-size:21px">Horizonte e cúpula</h3><p class="small muted">Céu em gradiente em cima e a curva azul embaixo. É a estrutura base dos nossos posts.</p></div>
+    <div><div class="el el-listras"></div><h3 style="margin-top:16px;font-size:21px">Listras de time</h3><p class="small muted">Faixas verticais em dois azuis, sempre sumindo para o fundo. Textura para rodapés e resultados.</p></div>
+    <div><div class="el el-faixa"><div class="divisor">TCG · CE</div></div><h3 style="margin-top:16px;font-size:21px">Divisor de linhas</h3><p class="small muted">Texto curto entre duas linhas douradas, como o "TCG CE" do escudo. Separa blocos de informação.</p></div>
+    <div><div class="el el-moldura"><div class="m"></div></div><h3 style="margin-top:16px;font-size:21px">Moldura de escudo</h3><p class="small muted">Borda dourada no formato do escudo para emoldurar fotos de campeões ou cartas.</p></div>
+    <div><div class="el el-brilho"><span style="left:20%;top:30%;font-size:26px">✦</span><span style="left:62%;top:20%;font-size:14px">✦</span><span style="left:76%;top:58%;font-size:20px">✦</span><span style="left:38%;top:68%;font-size:12px">✦</span></div><h3 style="margin-top:16px;font-size:21px">Brilhos</h3><p class="small muted">Estrelas de quatro pontas, brancas com halo dourado. No máximo 5 por peça; menos é mais mágico.</p></div>
+  </div>
+</div></section>
+
+<!-- ================= 07 VOZ ================= -->
+<section class="claro" id="voz"><div class="wrap">
+  <div class="sec-head">
+    <div class="sec-num">07</div>
+    <div>
+      <h2>Tom de voz</h2>
+      <p>A voz é quem somos e não muda. O tom se ajusta ao momento: um anúncio de torneio não fala igual a um aviso de cancelamento.</p>
+    </div>
+  </div>
+
+  <div class="arquetipo">
+    <div>
+      <h4>Arquétipo</h4>
+      <h3 style="font-size:34px">O Anfitrião Encantado</h3>
+      <p>Imagine o amigo que abre a porta de casa para o jogo de sábado: conhece todas as regras, conta a história de cada personagem, faz piada com sotaque, serve café e se importa se você está se divertindo. Ele ganha a partida e ainda te ensina a jogada que te derrotou.</p>
+      <p><b>Em uma frase:</b> falamos como um Iluminador cearense experiente recebendo um amigo na mesa.</p>
+    </div>
+    <div class="card">
+      <div class="slider"><div class="rot"><span>Formal</span><span>Descontraída</span></div><div class="trilho" style="background:rgba(255,255,255,.12)"><b style="left:75%"></b></div></div>
+      <div class="slider"><div class="rot"><span>Séria</span><span>Bem-humorada</span></div><div class="trilho" style="background:rgba(255,255,255,.12)"><b style="left:62%"></b></div></div>
+      <div class="slider"><div class="rot"><span>Técnica</span><span>Simples</span></div><div class="trilho" style="background:rgba(255,255,255,.12)"><b style="left:68%"></b></div></div>
+      <div class="slider"><div class="rot"><span>Contida</span><span>Expressiva</span></div><div class="trilho" style="background:rgba(255,255,255,.12)"><b style="left:72%"></b></div></div>
+      <div class="slider"><div class="rot"><span>Nacional</span><span>Regional</span></div><div class="trilho" style="background:rgba(255,255,255,.12)"><b style="left:65%"></b></div></div>
+    </div>
+  </div>
+
+  <h4 style="margin-top:64px;margin-bottom:18px">Nossos 5 traços · Somos isso, mas não aquilo</h4>
+  <div class="traco">
+    <div class="nome"><h3>Acolhedora</h3><p>Sempre tem lugar na mesa. Novato nunca é piada.</p></div>
+    <div><div class="fala sim"><small>Assim</small>"Nunca jogou? Chega 30 min antes que a gente te ensina e ainda empresta um deck."</div></div>
+    <div><div class="fala nao"><small>Não assim</small>"Evento para jogadores que já sabem jogar. Não vamos parar para explicar regra."</div></div>
+  </div>
+  <div class="traco">
+    <div class="nome"><h3>Encantada</h3><p>Falamos com brilho no olho, com referências Disney na dose certa.</p></div>
+    <div><div class="fala sim"><small>Assim</small>"Sábado o tinteiro vai estar cheio. Traz teu deck que a história continua."</div></div>
+    <div><div class="fala nao"><small>Não assim</small>"✨✨ MAGIAAA ✨✨ VENHAM TODOS!!! 🔥🔥🔥🔥"</div></div>
+  </div>
+  <div class="traco">
+    <div class="nome"><h3>Arretada</h3><p>Sotaque cearense com orgulho, sem caricatura.</p></div>
+    <div><div class="fala sim"><small>Assim</small>"Bora, Iluminador! Liga no sábado e o pôr do sol de Fortaleza é por nossa conta. 🌅"</div></div>
+    <div><div class="fala nao"><small>Não assim</small>Forçar gíria em toda frase ou fazer piada que reforça estereótipo de nordestino.</div></div>
+  </div>
+  <div class="traco">
+    <div class="nome"><h3>Competitiva com respeito</h3><p>Celebramos quem venceu e quem encarou todas as rodadas.</p></div>
+    <div><div class="fala sim"><small>Assim</small>"Parabéns, Ana, campeã com Âmbar/Aço! E valeu a todos os 24 Iluminadores que jogaram as 5 rodadas."</div></div>
+    <div><div class="fala nao"><small>Não assim</small>"Fulano amassou geral, os outros nem viram a cor da carta."</div></div>
+  </div>
+  <div class="traco" style="border-bottom:1px solid rgba(31,23,82,.12)">
+    <div class="nome"><h3>Clara</h3><p>A informação importante vem primeiro e nunca falta.</p></div>
+    <div><div class="fala sim"><small>Assim</small>"Liga de sábado 🗓️ 21/12, 15h · 📍 Loja Parceira · Core · R$ 20 · inscrição no link da bio."</div></div>
+    <div><div class="fala nao"><small>Não assim</small>"Sábado tem evento! Mais infos em breve 👀" (e as infos nunca chegam)</div></div>
+  </div>
+
+  <h4 style="margin-top:64px;margin-bottom:18px">Tom por situação</h4>
+  <table class="contexto">
+    <tr><th>Situação</th><th>Tom</th><th>Exemplo</th></tr>
+    <tr><td>Anúncio de evento</td><td>Animado, direto, completo</td><td>"Liga de Sábado confirmada! 21/12 às 15h na Loja Parceira. Formato Core, R$ 20, vagas limitadas. Garante a tua no link da bio."</td></tr>
+    <tr><td>Resultado / Top 8</td><td>Celebrativo e justo</td><td>"Que sábado! 24 Iluminadores, 5 rodadas e uma final decidida no último lore. Parabéns ao Top 8 e obrigado a todo mundo que jogou."</td></tr>
+    <tr><td>Boas-vindas a novatos</td><td>Caloroso, paciente, sem jargão</td><td>"Lorcana é um jogo de cartas com personagens da Disney. Você aprende em uma tarde, e a gente ensina de graça."</td></tr>
+    <tr><td>Dúvida de regra</td><td>Didático, preciso</td><td>"Boa pergunta! Personagens só podem desafiar personagens exaustos. Se o alvo estiver pronto, não dá."</td></tr>
+    <tr><td>Aviso / cancelamento</td><td>Sério, transparente, sem emoji</td><td>"Precisamos adiar a liga deste sábado por falta de energia na loja. Nova data: 28/12, mesmo horário. Quem já pagou fica com a vaga garantida."</td></tr>
+    <tr><td>Conflito / conduta</td><td>Firme, respeitoso, privado sempre que possível</td><td>"Nossa mesa é de todo mundo. Comentários ofensivos não fazem parte da comunidade e vamos conversar diretamente com os envolvidos."</td></tr>
+    <tr><td>Humor / memes</td><td>Leve, interno, nunca às custas de alguém</td><td>"Quando você puxa a carta que precisava no último turno: 🌅 'o pôr do sol na Beira-Mar nunca foi tão bonito'."</td></tr>
+    <tr><td>Parceiros e lojas</td><td>Profissional, cordial, ainda com nossa cara</td><td>"Obrigado à Loja Parceira por receber a comunidade todo sábado. Sem mesa não tem magia."</td></tr>
+  </table>
+
+  <h4 style="margin-top:64px;margin-bottom:18px">Antes e depois</h4>
+  <div class="reescrita">
+    <div class="fala nao"><small>Antes</small>"Torneio sábado. Interessados chamar no direct."</div>
+    <div class="seta">→</div>
+    <div class="fala sim"><small>Depois</small>"Sábado tem torneio, Iluminador! 🏆 21/12, 15h, Loja Parceira, R$ 20. Vagas no link da bio. Nunca jogou competitivo? Esse é o lugar pra começar."</div>
+  </div>
+  <div class="reescrita">
+    <div class="fala nao"><small>Antes</small>"Resultado: 1º João, 2º Maria, 3º Pedro."</div>
+    <div class="seta">→</div>
+    <div class="fala sim"><small>Depois</small>"O lore foi pra conta do João! 🏆 Campeão com Rubi/Safira, seguido de Maria e Pedro. Lista completa do Top 8 nos stories."</div>
+  </div>
+  <div class="reescrita">
+    <div class="fala nao"><small>Antes</small>"Evento cancelado."</div>
+    <div class="seta">→</div>
+    <div class="fala sim"><small>Depois</small>"Precisamos cancelar a liga de hoje por causa da chuva forte. Segurança primeiro. Vamos anunciar a nova data até amanhã, e as inscrições continuam valendo."</div>
+  </div>
+</div></section>
+
+<!-- ================= 08 ESCRITA ================= -->
+<section class="claro" id="escrita" style="padding-top:0"><div class="wrap">
+  <div class="sec-head">
+    <div class="sec-num">08</div>
+    <div>
+      <h2>Vocabulário e escrita</h2>
+      <p>Palavras que constroem a nossa identidade e regras práticas para legendas.</p>
+    </div>
+  </div>
+
+  <div class="grid g2">
+    <div class="card">
+      <h4>Usamos</h4>
+      <div class="lista-palavras usar"><span>Iluminador(a) / Iluminadores</span><span>a comunidade</span><span>a gente</span><span>mesa</span><span>liga</span><span>tinta / tinteiro</span><span>lore</span><span>deck</span><span>primeira vez</span><span>bora</span><span>Fortaleza / Ceará</span><span>nossa mesa</span></div>
+      <p class="small muted" style="margin-top:14px">"Iluminador" é como chamamos todo jogador, do novato ao campeão. É o nosso "torcedor".</p>
+    </div>
+    <div class="card">
+      <h4>Evitamos</h4>
+      <div class="lista-palavras evitar"><span>noob <em>→ novato</em></span><span>deck lixo <em>→ deck em construção</em></span><span>"amassou" <em>→ venceu</em></span><span>evento oficial <em>→ só se for</em></span><span>CAIXA ALTA em frases</span><span>jargão sem explicar</span><span>piada com quem perdeu</span><span>política e polêmicas</span></div>
+      <p class="small muted" style="margin-top:14px">Se for usar termo técnico (meta, mulligan, ramp), explique na primeira vez que aparecer no post.</p>
+    </div>
+  </div>
+
+  <div class="grid g2" style="margin-top:24px">
+    <div>
+      <h4>Regras de legenda</h4>
+      <ul class="check">
+        <li>A informação principal vai nas <b>duas primeiras linhas</b>, que aparecem antes do "mais".</li>
+        <li>Frases curtas. Um assunto por parágrafo.</li>
+        <li>Todo evento tem os 5 dados: <b>data, hora, local, formato e valor</b>, e mais como se inscrever.</li>
+        <li>Trate o leitor por "você" ou "tu". Os dois combinam com a gente; só não misture no mesmo post.</li>
+        <li>No máximo <b>3 emojis</b> por legenda, da lista ao lado.</li>
+        <li>Hashtags no final, de 3 a 5: <b>#LorcanaFortaleza #LorcanaCE #DisneyLorcana #Iluminadores</b> + 1 do evento.</li>
+        <li>Nomes de cartas e personagens como no jogo, com inicial maiúscula.</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Emojis da casa</h4>
+      <div class="emojis">
+        <div><b>✨</b>magia, novidade</div>
+        <div><b>🏆</b>resultados</div>
+        <div><b>🃏</b>cartas, decks</div>
+        <div><b>📍</b>local</div>
+        <div><b>🗓️</b>data</div>
+        <div><b>🌅</b>Fortaleza, raiz</div>
+      </div>
+      <h4 style="margin-top:28px">Modelo de legenda de evento</h4>
+      <div class="legenda-modelo">Sábado tem <span class="ph">[nome do evento]</span>, Iluminador! 🏆
+<span class="ph">[1 frase com o clima do evento]</span>
+
+🗓️ <span class="ph">[dia/mês]</span>, <span class="ph">[hora]</span>
+📍 <span class="ph">[local + bairro]</span>
+Formato <span class="ph">[Core/Infinity]</span> · <span class="ph">[valor]</span>
+
+Inscrição no link da bio. Nunca jogou? Chega cedo que a gente te ensina.
+
+#LorcanaFortaleza #LorcanaCE #DisneyLorcana</div>
+    </div>
+  </div>
+
+  <div class="grid g3" style="margin-top:48px">
+    <div class="card"><h4>Lema principal</h4><h3>A magia tem sotaque.</h3><p class="small muted">Para capa de perfil, camisa, banner e encerramento de vídeos.</p></div>
+    <div class="card"><h4>Lema de convite</h4><h3>Tem lugar na mesa.</h3><p class="small muted">Para posts voltados a novatos e eventos abertos.</p></div>
+    <div class="card"><h4>Lema de competição</h4><h3>Fortaleza também é terra de Iluminadores.</h3><p class="small muted">Para torneios, viagens e resultados fora do Ceará.</p></div>
+  </div>
+</div></section>
+
+<!-- ================= 09 APLICAÇÕES ================= -->
+<section class="noite" id="aplicacoes"><div class="wrap">
+  <div class="sec-head">
+    <div class="sec-num">09</div>
+    <div>
+      <h2>Aplicações nas redes</h2>
+      <p>Exemplos de como as regras viram peças. Use como ponto de partida para os modelos no Canva ou no editor de vocês.</p>
+    </div>
+  </div>
+
+  <div class="apps">
+    <div>
+      <div class="post">
+        <div class="topo"><img src="assets/logo-escudo.png" alt=""></div>
+        <div class="corpo">
+          <div class="kicker">INSCRIÇÕES ABERTAS</div>
+          <div class="titulo">Liga de Sábado</div>
+          <div class="divisor" style="width:70%;font-size:11px">CORE · 5 RODADAS</div>
+          <div class="infos"><span>🗓️ 21/12 · 15h</span><span>📍 Loja Parceira</span><span>R$ 20</span></div>
+          <div class="cta">GARANTA TUA VAGA</div>
+        </div>
+        <div class="rodape">@LORCANAFORTALEZA</div>
+      </div>
+      <p class="mock-label"><b>Post de evento · 1080 × 1350</b>Céu em cima, cúpula, título em Marcellus SC, botão Ouro.</p>
+    </div>
+    <div>
+      <div class="story">
+        <img class="mini" src="assets/logo-escudo.png" alt="">
+        <div class="kicker">LIGA DE SÁBADO · 21/12</div>
+        <div class="titulo">Top 8</div>
+        <ol>
+          <li><b>1</b>Ana<i><u style="background:#F4B400"></u><u style="background:#8C96A3"></u></i></li>
+          <li><b>2</b>João<i><u style="background:#C8102E"></u><u style="background:#0A7BC2"></u></i></li>
+          <li><b>3</b>Maria<i><u style="background:#7B3F8E"></u><u style="background:#8C96A3"></u></i></li>
+          <li><b>4</b>Pedro<i><u style="background:#2E8B3A"></u><u style="background:#F4B400"></u></i></li>
+          <li><b>5</b>Lia<i><u style="background:#0A7BC2"></u><u style="background:#7B3F8E"></u></i></li>
+          <li><b>6</b>Caio<i><u style="background:#C8102E"></u><u style="background:#2E8B3A"></u></i></li>
+          <li><b>7</b>Bia<i><u style="background:#F4B400"></u><u style="background:#C8102E"></u></i></li>
+          <li><b>8</b>Davi<i><u style="background:#8C96A3"></u><u style="background:#0A7BC2"></u></i></li>
+        </ol>
+      </div>
+      <p class="mock-label"><b>Story de resultado · 1080 × 1920</b>Tintas aparecem só como bolinhas de identificação.</p>
+    </div>
+    <div class="boas">
+      <div>
+        <div class="boas-post">
+          <div class="t">Tem lugar<br>na <em>mesa.</em></div>
+          <p>Primeira vez com Disney Lorcana? Todo sábado a gente ensina, empresta deck e joga contigo.</p>
+          <img src="assets/logo-escudo.png" alt="">
+        </div>
+        <p class="mock-label"><b>Post de boas-vindas · 1080 × 1080</b>Versão clara em Pergaminho, para conteúdo educativo.</p>
+      </div>
+      <div class="perfil">
+        <div class="avatar"><img src="assets/logo-escudo.png" alt=""></div>
+        <div class="bio"><b>Lorcana TCG CE · Fortaleza</b>A magia tem sotaque. ✨<br>Ligas, torneios e aulas de Disney Lorcana em Fortaleza.<br>🗓️ Liga todo sábado · 📍 Loja Parceira<br><span style="opacity:.7">Comunidade independente, sem vínculo oficial com Disney ou Ravensburger.</span></div>
+      </div>
+      <p class="mock-label" style="margin-top:-16px"><b>Avatar e bio do Instagram</b>Escudo inteiro dentro do círculo Noite, com aro dourado.</p>
+    </div>
+  </div>
+</div></section>
+
+<!-- ================= 10 FOTOGRAFIA ================= -->
+<section class="abismo" id="fotografia"><div class="wrap">
+  <div class="sec-head">
+    <div class="sec-num">10</div>
+    <div>
+      <h2>Fotografia</h2>
+      <p>Fotos de gente de verdade jogando valem mais do que qualquer arte. O tratamento deixa todas com a mesma cara.</p>
+    </div>
+  </div>
+  <div class="fotos">
+    <div class="foto f1"><span>Mesas e partidas</span></div>
+    <div class="foto f2"><span>Close nas cartas e nas mãos</span></div>
+    <div class="foto f3"><span>Fortaleza ao pôr do sol</span></div>
+    <div class="foto f4"><span>Campeões e troféus</span></div>
+  </div>
+  <div class="grid g2" style="margin-top:36px">
+    <div>
+      <h4>Faça</h4>
+      <ul class="check">
+        <li>Luz quente, de preferência natural ou de luminária amarela.</li>
+        <li>Fotografe as mãos, as cartas, as reações. Momentos, não poses.</li>
+        <li>Leve tratamento: sombras puxadas para o violeta, luzes para o dourado.</li>
+        <li>Quando houver texto sobre foto, aplique uma camada Abismo (#0E0B2B) a 50–70%.</li>
+        <li>Inclua Fortaleza: Beira-Mar, Ponte dos Ingleses, Dragão do Mar ao entardecer.</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Evite</h4>
+      <ul class="check">
+        <li>Publicar rosto de alguém sem consentimento, principalmente de menores de idade.</li>
+        <li>Flash direto e luz fria de escritório.</li>
+        <li>Mostrar a mão de cartas de quem ainda está jogando.</li>
+        <li>Filtros pesados que mudam a cor das cartas.</li>
+        <li>Imagens de banco genéricas ou arte oficial sem crédito.</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<!-- ================= 11 DISNEY ================= -->
+<section class="noite" id="disney"><div class="wrap">
+  <div class="sec-head">
+    <div class="sec-num">11</div>
+    <div>
+      <h2>Uso responsável da marca Disney Lorcana</h2>
+      <p>Nosso escudo carrega marcas que não são nossas. Cuidar disso protege a comunidade.</p>
+    </div>
+  </div>
+  <div class="aviso">
+    <h3>Somos uma comunidade de fãs, não um canal oficial</h3>
+    <p>"Disney" e "Lorcana" (nome e logotipo) são marcas da Disney. O jogo é publicado pela Ravensburger e distribuído no Brasil pela COPAG. Usamos essas marcas para dizer qual jogo jogamos, como fazem as comunidades no mundo todo, mas nunca para parecer que falamos em nome delas.</p>
+    <h4 style="margin-top:22px">Texto de isenção (bio, site e descrição de eventos)</h4>
+    <div class="disclaimer">Comunidade independente de jogadores de Fortaleza/CE. Não temos vínculo oficial com Disney, Ravensburger ou COPAG. Disney Lorcana é marca registrada de Disney.</div>
+  </div>
+  <div class="grid g2" style="margin-top:32px">
+    <div class="card">
+      <h4>Pode</h4>
+      <ul class="check">
+        <li>Divulgar eventos, resultados, conteúdo educativo e notícias do jogo.</li>
+        <li>Mostrar cartas que vocês têm, em fotos próprias.</li>
+        <li>Usar arte oficial em notícias, sempre com crédito ("Arte: Disney Lorcana / Ravensburger").</li>
+        <li>Em eventos de Organized Play oficiais, seguir os materiais e as regras que a loja receber da Ravensburger.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Não pode</h4>
+      <ul class="check">
+        <li>Vender produtos com o escudo (camisas, playmats, sleeves) sem autorização.</li>
+        <li>Chamar um evento da comunidade de "oficial" se ele não for.</li>
+        <li>Usar o logotipo Disney Lorcana sozinho, fora do escudo, como se fosse nosso.</li>
+        <li>Alterar personagens Disney para memes ofensivos ou de duplo sentido.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="small muted" style="margin-top:20px">Este capítulo é uma orientação de boas práticas, não parecer jurídico. Se a comunidade crescer para venda de produtos ou patrocínios, vale consultar as diretrizes de comunidade da Ravensburger ou um advogado.</p>
+</div></section>
+
+<!-- ================= 12 CHECKLIST ================= -->
+<section class="claro" id="checklist"><div class="wrap">
+  <div class="sec-head">
+    <div class="sec-num">12</div>
+    <div>
+      <h2>Checklist antes de postar</h2>
+      <p>Trinta segundos que evitam retrabalho. Pode marcar aqui mesmo.</p>
+    </div>
+  </div>
+  <div class="grid g2">
+    <div class="checklist">
+      <label><input type="checkbox">O escudo está inteiro, sem distorção e com área de proteção.</label>
+      <label><input type="checkbox">Fundo escuro (Noite, Azul ou Céu) ou Pergaminho com respiro.</label>
+      <label><input type="checkbox">Só cores da paleta; tintas apenas como identificação de deck.</label>
+      <label><input type="checkbox">Título em Marcellus SC, texto em Figtree (ou substitutas).</label>
+      <label><input type="checkbox">Data, hora, local, formato, valor e inscrição estão presentes.</label>
+      <label><input type="checkbox">Soa como um amigo recebendo alguém na mesa?</label>
+      <label><input type="checkbox">Máximo de 3 emojis e de 3 a 5 hashtags.</label>
+      <label><input type="checkbox">Fotos com consentimento e créditos de arte oficial.</label>
+      <label><input type="checkbox">Nada sugere que somos um canal oficial da Disney.</label>
+    </div>
+    <div>
+      <h4>Tokens para quem desenha (CSS)</h4>
+<pre class="tokens"><span class="c">/* Lorcana TCG CE Fortaleza · v1.0 */</span>
+:root {
+  --noite:    <span class="v">#1F1752</span>;
+  --escudo:   <span class="v">#122571</span>;
+  --ouro:     <span class="v">#FBAB3C</span>;
+  --anil:     <span class="v">#1A2775</span>;
+  --violeta:  <span class="v">#7149A9</span>;
+  --rosa:     <span class="v">#F17E9B</span>;
+  --pessego:  <span class="v">#FFB5A7</span>;
+  --estelar:  <span class="v">#F4F6FA</span>;
+  --prata:    <span class="v">#D3D3DF</span>;
+  --pergaminho:<span class="v">#FBF7F1</span>;
+  --abismo:   <span class="v">#0E0B2B</span>;
+
+  --ceu: linear-gradient(180deg,
+    <span class="v">#1A2775</span> 0%, <span class="v">#4B3A9A</span> 32%, <span class="v">#7149A9</span> 50%,
+    <span class="v">#F17E9B</span> 78%, <span class="v">#FFB5A7</span> 100%);
+
+  --fonte-titulo: <span class="v">'Marcellus SC'</span>, serif;
+  --fonte-texto:  <span class="v">'Figtree'</span>, sans-serif;
+  --raio: <span class="v">14px</span>;
+}</pre>
+    </div>
+  </div>
+</div></section>
+
+<footer>
+  <img src="assets/logo-escudo.png" alt="">
+  <p>Manual de Marca Lorcana TCG CE Fortaleza · v1.0 · Dezembro de 2026</p>
+  <p style="margin-top:6px">Comunidade independente de jogadores. Sem vínculo oficial com Disney, Ravensburger ou COPAG.</p>
+</footer>
+
+</body>
+</html>
