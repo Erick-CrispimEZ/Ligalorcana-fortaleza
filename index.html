@@ -398,7 +398,7 @@ const icon=(n,c='')=>ICONES3D.has(n)?`<img class="ic3d ${c}" src="assets/icones/
 // "Topou": terminou no pódio, dentro das vagas da tabela de premiação
 const topou=()=>`<span class="tag topou" title="Terminou no pódio"><img src="assets/icones/flame.png" alt="" width="18" height="18">topou</span>`;
 const kicon=n=>`<img class="kicon" src="assets/icones/${n}.png" alt="" width="38" height="38" loading="lazy">`;
-const medalha=n=>n<=3?`<img class="medal3d" src="assets/icones/m${n}.png" alt="${n}º lugar" width="32" height="32">`:`<span class="medal m4" aria-label="${n}º lugar">${n}</span>`;
+const medalha=n=>n<=8?`<img class="medal3d" src="assets/icones/m${n}.png" alt="${n}º lugar" width="32" height="32">`:`<span class="medal m4" aria-label="${n}º lugar">${n}</span>`;
 const fmtHora=iso=>new Date(iso).toLocaleTimeString('pt-BR',{timeZone:TZ,hour:'2-digit',minute:'2-digit'});
 const diaSem=iso=>['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(new Intl.DateTimeFormat('en-US',{timeZone:TZ,weekday:'short'}).format(new Date(iso)));
 const SEM_NOME=['domingo','segunda','terça','quarta','quinta','sexta','sábado'];
@@ -895,7 +895,7 @@ async function cardPodio(id){
   await Promise.all([`400 56px ${FT}`,`400 30px ${FN}`,`800 26px ${FX}`,`600 30px ${FX}`,`400 26px ${FX}`].map(f=>document.fonts.load(f).catch(()=>{})));
   const carregar=src=>{const im=new Image();im.src=src;return im.decode().then(()=>im,()=>null)};
   const logo=await carregar('assets/logo-escudo.png')||new Image();
-  const MED=await Promise.all([1,2,3].map(n=>carregar(`assets/icones/m${n}.png`)));
+  const MED=await Promise.all([1,2,3,4].map(n=>carregar(`assets/icones/m${n}.png`)));
   const BRASAO=Object.fromEntries(await Promise.all(ORDER.map(async k=>[k,await carregar(`assets/tintas/${k}.svg`)])));
   const W=1080,H=1350,pad=80,cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d');
   const css=n=>getComputedStyle(document.documentElement).getPropertyValue('--'+n).trim();
