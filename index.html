@@ -148,6 +148,7 @@ h2 .ic,h3 .ic{margin-right:4px}
 .medal{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;font:400 14px var(--f-num);color:#1a1206;flex:none;box-shadow:inset 0 -2px 0 #0003,0 0 0 2px #0003}
 .medal.m1{background:radial-gradient(circle at 35% 30%,#ffe082,#c8931a)}.medal.m2{background:radial-gradient(circle at 35% 30%,#f1f5f7,#8d9aa5)}.medal.m3{background:radial-gradient(circle at 35% 30%,#f3b483,#9a5a2a)}.medal.m4{background:#2f347a;color:var(--mute);box-shadow:none}
 td .medal{width:24px;height:24px;font-size:12px}
+.tag.topou{display:inline-flex;align-items:center;gap:4px;padding:1px 9px 1px 5px;color:var(--amber);border-color:#FBAB3C66;vertical-align:middle}.tag.topou img{width:18px;height:18px}
 .tag.sc{color:var(--amber);border-color:#FBAB3C66;background:#FBAB3C0f}
 .cbox{border-top:3px solid var(--rc)}.cbox h3 .ic{color:var(--rc)}
 .calnav{display:flex;gap:8px;align-items:center}.calnav b{min-width:150px;text-align:center}
@@ -296,6 +297,15 @@ function filtered(){
   const cut=per?Date.now()-per*864e5:0;
   return D.eventos.filter(e=>(!l||e.loja==l)&&(!f||e.formato===f)&&(!cut||new Date(e.inicio).getTime()>=cut));
 }
+/* Tabela de premiação das lojas: para cada número de jogadores, o prêmio de cada colocação.
+   Só está no pódio quem recebe prêmio. A soma da linha é sempre o número de jogadores. */
+const PREMIOS={4:'31',5:'311',6:'321',7:'3211',8:'4211',9:'4311',10:'4321',11:'4322',12:'5322',13:'53221',14:'532211',15:'5322111',
+  16:'53221111',17:'54221111',18:'64221111',19:'64321111',20:'64331111',21:'64332111',22:'64332211',23:'64332221',24:'64332222',
+  25:'74332222',26:'75332222',27:'75333222',28:'75442222',29:'75443222',30:'75443322',31:'75443332',32:'75443333',33:'85443333',
+  34:'86443333',35:'86543333',36:'86553333'};
+// fora da tabela: menos de 4 jogadores, só o campeão; mais de 36, os 8 primeiros
+const vagasPodio=n=>PREMIOS[n]?.length??(n<4?1:8);
+const nPodio=e=>vagasPodio(e.classificacao.length);
 const ranking=e=>e.classificacao.slice().sort((a,b)=>(a.final??a.rank)-(b.final??b.rank));
 const champion=e=>ranking(e)[0];
 
@@ -304,7 +314,7 @@ function playerStats(evs){
   const P=new Map();
   const g=p=>{if(!P.has(p))P.set(p,{p,ev:0,tit:0,titSet:0,titLiga:0,pod:0,v:0,d:0,e:0,bye:0,decks:new Map(),hist:[]});return P.get(p)};
   for(const e of evs){
-    ranking(e).forEach((c,i)=>{const s=g(c.p);s.ev++;if(i===0){s.tit++;isSet(e)?s.titSet++:s.titLiga++}if(i<3)s.pod++;
+    ranking(e).forEach((c,i)=>{const s=g(c.p);s.ev++;if(i===0){s.tit++;isSet(e)?s.titSet++:s.titLiga++}if(i<nPodio(e))s.pod++;
       const ink=inkOf(e,c.p);if(ink){const k=ink.t.join('+');s.decks.set(k,(s.decks.get(k)||0)+1)}
       s.hist.push({e,pos:i+1,n:e.classificacao.length,c,ink})});
     for(const r of e.rodadas)for(const m of r.partidas){
@@ -323,7 +333,7 @@ function metaStats(evs){
   const decks=new Map(), mx=new Map(); let parts=0,withInk=0;
   const g=k=>{if(!decks.has(k))decks.set(k,{k,n:0,v:0,d:0,e:0,tit:0,pod:0});return decks.get(k)};
   for(const e of evs){
-    ranking(e).forEach((c,i)=>{parts++;const ink=inkOf(e,c.p);if(!ink)return;withInk++;const s=g(ink.t.join('+'));s.n++;if(i===0)s.tit++;if(i<3)s.pod++});
+    ranking(e).forEach((c,i)=>{parts++;const ink=inkOf(e,c.p);if(!ink)return;withInk++;const s=g(ink.t.join('+'));s.n++;if(i===0)s.tit++;if(i<nPodio(e))s.pod++});
     for(const r of e.rodadas)for(const m of r.partidas){
       if(m.bye||!m.a||!m.b)continue;
       const ia=inkOf(e,m.a),ib=inkOf(e,m.b);
@@ -385,6 +395,8 @@ const IC={
 // Ícones 3D: Fluent Emoji da Microsoft (licença MIT, assets/icones/LICENSE)
 const ICONES3D=new Set(['trophy','crown','flame','shield','star','target','medal','swords','calendar','users','sprout','bolt','pin','phone','mail','globe','clock','ticket','book','chart','cards','sparkles','game','handshake','store','memo','up','crystal','people','m1','m2','m3']);
 const icon=(n,c='')=>ICONES3D.has(n)?`<img class="ic3d ${c}" src="assets/icones/${n}.png" alt="" width="24" height="24" loading="lazy">`:`<svg class="ic ${c}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n]||''}</svg>`;
+// "Topou": terminou no pódio, dentro das vagas da tabela de premiação
+const topou=()=>`<span class="tag topou" title="Terminou no pódio"><img src="assets/icones/flame.png" alt="" width="18" height="18">topou</span>`;
 const kicon=n=>`<img class="kicon" src="assets/icones/${n}.png" alt="" width="38" height="38" loading="lazy">`;
 const medalha=n=>n<=3?`<img class="medal3d" src="assets/icones/m${n}.png" alt="${n}º lugar" width="32" height="32">`:`<span class="medal m4" aria-label="${n}º lugar">${n}</span>`;
 const fmtHora=iso=>new Date(iso).toLocaleTimeString('pt-BR',{timeZone:TZ,hour:'2-digit',minute:'2-digit'});
@@ -397,7 +409,7 @@ const fone=t=>{const d=String(t||'').replace(/\D/g,'').replace(/^55(?=\d{10,11}$
 function vCentral(){
   const evs=filtered();
   if(!evs.length) return emptyFilter();
-  const e=evs[0], top=ranking(e).slice(0,4), ink0=inkOf(e,top[0].p);
+  const e=evs[0], top=ranking(e).slice(0,nPodio(e)), ink0=inkOf(e,top[0].p);
   const ps=playerStats(evs), meta=metaStats(evs);
   const partidas=evs.reduce((s,e)=>s+e.rodadas.reduce((a,r)=>a+r.partidas.filter(m=>!m.bye).length,0),0);
   const recent=evs.slice(0,12), maxN=Math.max(...recent.map(e=>e.classificacao.length),1);
@@ -525,7 +537,7 @@ function vRanking(){
   const mov=(s,i)=>{if(!antes)return '';if(!posAntes.has(s.p))return '<span class="mov novo">estreou</span>';const d=posAntes.get(s.p)-i;
     return d>0?`<span class="mov up" title="Subiu ${d}">▲ ${d}</span>`:d<0?`<span class="mov dn" title="Caiu ${-d}">▼ ${-d}</span>`:`<span class="mov">${jogouUlt.has(s.p)?'manteve':'–'}</span>`};
   return head+banner+`<section class="grid g3" style="margin-bottom:20px">${tab.slice(0,3).map((s,i)=>`<a class="card lider${i?'':' first'}" href="#jogador-${s.p}"><span class="lpos">${medalha(i+1)}</span><b>${esc(pname(s.p))}</b><span class="muted small">${s.pts} pontos · ${plural(s.ev,'etapa','etapas')} · ${plural(s.tit,'título','títulos')}</span></a>`).join('')}</section>
-  <div class="card scroll"><table class="stack"><thead><tr><th class="n">#</th><th>Jogador</th><th class="n">Pontos</th><th class="n">Etapas</th><th class="n">V-D-E</th><th class="n">Títulos</th><th class="n">Pódios</th><th>Na última etapa</th></tr></thead>
+  <div class="card scroll"><table class="stack"><thead><tr><th class="n">#</th><th>Jogador</th><th class="n">Pontos</th><th class="n">Etapas</th><th class="n">V-D-E</th><th class="n">Títulos</th><th class="n" title="Vezes que terminou no pódio">Topou</th><th>Na última etapa</th></tr></thead>
   <tbody>${tab.map((s,i)=>`<tr class="click" data-href="#jogador-${s.p}"><td class="n">${i<3?medalha(i+1):i+1}</td><td><a href="#jogador-${s.p}">${esc(pname(s.p))}</a></td><td class="n"><b>${s.pts}</b></td><td class="n">${s.ev}</td><td class="n">${s.v}-${s.d}-${s.e}</td><td class="n">${s.tit}${s.sc?` <span class="small" style="color:var(--amber)" title="Set Championship">★${s.sc}</span>`:''}</td><td class="n">${s.pod}</td><td>${mov(s,i)}</td></tr>`).join('')}</tbody></table></div>
   <p class="small muted">Pontos: 1 por presença, 3 por vitória e 1 por empate, mais bônus de colocação (campeão +5, vice +3, 3º e 4º +1). <b style="color:var(--amber)">Set Championship vale o dobro.</b> Desempate: títulos, vitórias e menos etapas jogadas. "Na última etapa" mostra quanto cada um subiu ou caiu com ${esc(ult.nome)} (${esc(fmtD(ult.inicio,{day:'2-digit',month:'2-digit'}))}).</p>`;
 }
@@ -566,9 +578,9 @@ function vEvento(id){
   <div class="head"><div><h2>${esc(e.nome)}</h2>${isSet(e)?'<span class="tag sc" style="margin-top:8px">★ Set Championship · '+esc(setRot(setDe(e)))+'</span>':''}<p class="muted" style="margin:6px 0 0">${esc(loja(e.loja).nome)} · ${esc(fmtD(e.inicio,{weekday:'long',day:'2-digit',month:'long',year:'numeric'}))} · ${e.classificacao.length} jogadores · ${fmtTag(e.formato)} · <a href="https://tcg.ravensburgerplay.com/events/${e.id}">ver no Play Hub</a></p></div>
   <div class="filters" style="padding:0"><button class="btn sec" type="button" data-card="${e.id}">Imagem do pódio</button>${canEdit?`<button class="btn${S.edit?'':' sec'}" id="toggleEdit" type="button">${S.edit?'Concluir':(C.admin?'Editar tintas':'Registrar meu deck')}</button>`:''}</div></div>
   ${S.edit?`<p class="note">${C.admin?'Modo admin: dá para editar as tintas de qualquer jogador.':'Marque as tintas do seu deck na sua linha.'} Toque em até duas tintas; salva na hora. O botão "Usar…" repete o último deck registrado.</p>`:''}
-  <section class="card scroll"><h3 style="margin-bottom:8px">Classificação final</h3>
+  <section class="card scroll"><h3>Classificação final</h3><p class="small muted" style="margin:4px 0 8px">Com ${rk.length} jogadores, ${nPodio(e)===1?'só o 1º colocado sobe':`os ${nPodio(e)} primeiros sobem`} ao pódio: esses toparam.</p>
   <table class="${S.edit?'':'stack'}"><thead><tr><th class="n">#</th><th>Jogador</th><th>Deck</th><th class="n">V-D-E</th><th class="n">Pontos</th><th class="n" title="Aproveitamento dos adversários, usado no desempate">OMW</th><th class="n" title="% de games vencidos">GW</th></tr></thead>
-  <tbody>${rk.map((c,i)=>`<tr><td class="n">${i<3?medalha(i+1):i+1}</td><td><a href="#jogador-${c.p}">${esc(pname(c.p))}</a>${verif(c.p)}</td><td>${inkCell(c)}</td><td class="n">${c.v}-${c.d}-${c.e}</td><td class="n">${c.pts??''}</td><td class="n">${pct(c.omw)}</td><td class="n">${pct(c.gw)}</td></tr>`).join('')}</tbody></table></section>
+  <tbody>${rk.map((c,i)=>`<tr><td class="n">${i<nPodio(e)?medalha(i+1):i+1}</td><td><a href="#jogador-${c.p}">${esc(pname(c.p))}</a>${verif(c.p)}${i<nPodio(e)?' '+topou():''}</td><td>${inkCell(c)}</td><td class="n">${c.v}-${c.d}-${c.e}</td><td class="n">${c.pts??''}</td><td class="n">${pct(c.omw)}</td><td class="n">${pct(c.gw)}</td></tr>`).join('')}</tbody></table></section>
   <section class="card"><h3 style="margin-bottom:10px">Partidas</h3>
    <div class="rounds">${rounds.map((x,i)=>`<button type="button" data-round="${i}" class="${i===S.round?'on':''}">${x.tipo==='SWISS'?'Rodada '+x.n:(['Final','Semifinal','Quartas','Oitavas'][rounds.length-1-i]||'Top cut '+x.n)}</button>`).join('')}</div>
    <div>${r.partidas.map(m=>{
@@ -589,9 +601,9 @@ function vJogadores(){
    <div class="filters" style="padding:0"><input type="search" id="busca" placeholder="Buscar jogador" value="${esc(S.busca)}" aria-label="Buscar jogador">
    <select id="ordem" aria-label="Ordenar">${[['titulos','Mais títulos'],['wr','Maior % de vitórias'],['vitorias','Mais vitórias'],['eventos','Mais campeonatos']].map(([v,n])=>`<option value="${v}"${S.sort===v?' selected':''}>${n}</option>`).join('')}</select>
    <select id="minimo" aria-label="Mínimo de campeonatos">${['1','3','5','10'].map(v=>`<option value="${v}"${S.min===v?' selected':''}>${v==='1'?'Todos':'Mín. '+v+' campeonatos'}</option>`).join('')}</select></div></div>
-  <div class="card scroll"><table class="stack"><thead><tr><th class="n">#</th><th>Jogador</th><th class="n">Campeonatos</th><th class="n">Títulos</th><th class="n">Pódios</th><th class="n">V-D-E</th><th class="n">% vitórias</th><th>Deck mais usado</th></tr></thead>
+  <div class="card scroll"><table class="stack"><thead><tr><th class="n">#</th><th>Jogador</th><th class="n">Campeonatos</th><th class="n">Títulos</th><th class="n" title="Vezes que terminou no pódio">Topou</th><th class="n">V-D-E</th><th class="n">% vitórias</th><th>Deck mais usado</th></tr></thead>
   <tbody>${ps.map((s,i)=>`<tr class="click" data-href="#jogador-${s.p}"><td class="n">${i+1}</td><td><a href="#jogador-${s.p}">${esc(pname(s.p))}</a></td><td class="n">${s.ev}</td><td class="n">${s.tit}${s.titSet?` <span class="small" style="color:var(--amber)" title="Títulos de Set Championship">★${s.titSet}</span>`:''}</td><td class="n">${s.pod}</td><td class="n">${s.v}-${s.d}-${s.e}</td><td class="n">${pct(s.wr)}</td><td>${s.top?keyDots(s.top)+' <span class="small muted">'+esc(keyName(s.top))+'</span>':''}</td></tr>`).join('')||'<tr><td colspan="8" class="muted">Ninguém encontrado.</td></tr>'}</tbody></table></div>
-  <p class="small muted">% de vitórias conta só partidas jogadas (sem bye). Pódio é terminar entre os 3 primeiros.</p>`;
+  <p class="small muted">% de vitórias conta só partidas jogadas (sem bye). Topou é terminar no pódio, que segue a tabela de premiação das lojas: de 2 vagas (4 jogadores) a 8 vagas (16 ou mais).</p>`;
 }
 
 function vMeta(){
@@ -605,7 +617,7 @@ function vMeta(){
     return `<td title="${o.v} de ${o.n}" style="background:${w>.5?`rgba(79,209,197,${(w-.5)*1.2})`:w<.5?`rgba(226,89,107,${(.5-w)*1.2})`:'transparent'}">${Math.round(w*100)}%<br><span class="small muted">${o.n}</span></td>`};
   return head+(cov<.5?`<p class="note">Com ${Math.round(cov*100)}% dos decks registrados, o retrato ainda é parcial. Quanto mais tintas registradas, mais confiável fica.</p>`:'')+`
   <section class="card scroll"><h3 style="margin-bottom:8px">Mapa do meta</h3>
-  <table class="stack"><thead><tr><th>Deck</th><th>Presença</th><th class="n">Jogadores</th><th class="n">V-D-E</th><th class="n">% vitórias</th><th class="n">Títulos</th><th class="n">Pódios</th></tr></thead>
+  <table class="stack"><thead><tr><th>Deck</th><th>Presença</th><th class="n">Jogadores</th><th class="n">V-D-E</th><th class="n">% vitórias</th><th class="n">Títulos</th><th class="n" title="Vezes que terminou no pódio">Topou</th></tr></thead>
   <tbody>${m.list.map(x=>`<tr><td>${keyDots(x.k)} ${esc(keyName(x.k))}</td><td style="min-width:120px"><span class="bar" style="display:inline-block;width:${x.n/maxN*100}%;min-width:4px;vertical-align:middle"></span> <span class="small">${pct(x.pres)}</span></td><td class="n">${x.n}</td><td class="n">${x.v}-${x.d}-${x.e}</td><td class="n">${pct(x.wr)}</td><td class="n">${x.tit}</td><td class="n">${x.pod}</td></tr>`).join('')}</tbody></table></section>
   <section class="card"><h3>Matriz de confrontos</h3><p class="small muted" style="margin:4px 0 10px">% de vitórias do deck da linha contra o da coluna, com o número de partidas embaixo. Mostra os ${top.length} decks mais jogados.</p>
   <div class="scroll"><table class="matrix"><thead><tr><th></th>${top.map(k=>`<th>${keyDots(k)}</th>`).join('')}</tr></thead>
@@ -696,7 +708,7 @@ const PTS={pres:1,v:3,e:1,pod:[5,3,1,1]};
 function ligaTabela(evs){
   const T=new Map();const g=p=>{if(!T.has(p))T.set(p,{p,pts:0,ev:0,v:0,d:0,e:0,tit:0,sc:0,pod:0});return T.get(p)};
   for(const e of evs){const k=isSet(e)?2:1;ranking(e).forEach((c,i)=>{const s=g(c.p);s.ev++;s.v+=c.v;s.d+=c.d;s.e+=c.e;
-    s.pts+=k*(PTS.pres+PTS.v*c.v+PTS.e*c.e+(PTS.pod[i]||0));if(i===0){s.tit++;if(k>1)s.sc++}if(i<3)s.pod++})}
+    s.pts+=k*(PTS.pres+PTS.v*c.v+PTS.e*c.e+(PTS.pod[i]||0));if(i===0){s.tit++;if(k>1)s.sc++}if(i<nPodio(e))s.pod++})}
   return [...T.values()].sort((a,b)=>b.pts-a.pts||b.tit-a.tit||b.v-a.v||a.ev-b.ev);
 }
 function temporadas(){
@@ -767,7 +779,7 @@ function vJogador(id){
   <div class="kpis" style="margin-bottom:20px">
    <div class="card kpi">${kicon('game')}<b>${s.ev}</b><span>campeonatos</span></div>
    <div class="card kpi">${kicon('trophy')}<b>${s.tit}</b><span>${s.tit===1?'título':'títulos'}${s.tit?`: <span style="color:var(--amber)">${s.titSet} de Set</span> · ${s.titLiga} de Liga`:''}</span></div>
-   <div class="card kpi">${kicon('m1')}<b>${s.pod}</b><span>pódios</span></div><div class="card kpi">${kicon('swords')}<b>${pct(s.wr)}</b><span>vitórias (${s.v}-${s.d}-${s.e})</span></div>
+   <div class="card kpi">${kicon('flame')}<b>${s.pod}</b><span>${s.pod===1?'vez':'vezes'} que topou (${pct(s.pod/s.ev)})</span></div><div class="card kpi">${kicon('swords')}<b>${pct(s.wr)}</b><span>vitórias (${s.v}-${s.d}-${s.e})</span></div>
    <div class="card kpi">${kicon('star')}<b>${melhor.pos}º</b><span>melhor resultado (de ${melhor.n})</span></div><div class="card kpi">${kicon('up')}<b>${Math.round(topMedio*100)}%</b><span>termina, em média, no top</span></div></div>
   <section class="card"><div class="head" style="margin-bottom:6px"><h3>${icon('up')} Evolução das colocações</h3><span class="small muted"><span style="color:var(--amber)">●</span> título ${D.lojas.filter(l=>asc.some(e=>e.loja===l.id)).map(l=>`<span style="color:${COR[l.id]}">●</span> ${esc(l.curto)}`).join(' ')} <span style="color:var(--acc)">—</span> média dos últimos 5</span></div>
    ${grafico(hist)}</section>
@@ -794,7 +806,7 @@ function vJogador(id){
   </section>
   <section class="grid g2">
    <div class="card scroll"><h3 style="margin-bottom:8px">Histórico</h3><table class="stack"><thead><tr><th>Data</th><th>Campeonato</th><th class="n">Posição</th><th>Deck</th></tr></thead>
-    <tbody>${s.hist.map(h=>`<tr class="click" data-href="#evento-${h.e.id}"><td>${esc(fmtD(h.e.inicio,{day:'2-digit',month:'2-digit',year:'2-digit'}))}</td><td>${esc(h.e.nome)}${isSet(h.e)?' <span class="tag sc">Set</span>':''}<br><span class="small muted">${esc(loja(h.e.loja).curto)}</span></td><td class="n">${h.pos<=3?medalha(h.pos)+' ':''}${h.pos}º de ${h.n}</td><td>${dots(h.ink?.t)}</td></tr>`).join('')}</tbody></table></div>
+    <tbody>${s.hist.map(h=>`<tr class="click" data-href="#evento-${h.e.id}"><td>${esc(fmtD(h.e.inicio,{day:'2-digit',month:'2-digit',year:'2-digit'}))}</td><td>${esc(h.e.nome)}${isSet(h.e)?' <span class="tag sc">Set</span>':''}<br><span class="small muted">${esc(loja(h.e.loja).curto)}</span></td><td class="n">${h.pos<=vagasPodio(h.n)?topou()+' ':''}${h.pos}º de ${h.n}</td><td>${dots(h.ink?.t)}</td></tr>`).join('')}</tbody></table></div>
    <div class="card" style="align-self:start"><h3 style="margin-bottom:8px">Decks usados</h3>${decks.length?decks.map(([k,n])=>`<div class="prow">${keyDots(k)}<span class="grow">${esc(keyName(k))}</span><span class="muted small">${n}x</span></div>`).join(''):'<p class="muted">Nenhuma tinta registrada ainda.</p>'}</div>
   </section>`;
 }
@@ -834,7 +846,7 @@ function vRecordes(){
     card('Maior invencibilidade','shield','var(--sapphire)',seqTop(x=>x!=='D'),['partida sem perder','partidas sem perder']))}
   ${sec('Regularidade',
     card('Melhor % de vitórias','target','var(--emerald)',top(ps.filter(s=>s.v+s.d+s.e>=20).map(s=>({p:s.p,v:s.wr,t:s.v,txt:pct(s.wr)}))),['',''],'Mínimo de 20 partidas.')+
-    card('Mais pódios','medal','var(--amber)',top(ps.map(s=>({p:s.p,v:s.pod,t:s.tit}))),['pódio','pódios'])+
+    card('Quem mais topou','medal','var(--amber)',top(ps.map(s=>({p:s.p,v:s.pod,t:s.tit}))),['vez','vezes'])+
     card('Mais vitórias','swords','var(--ruby)',top(ps.map(s=>({p:s.p,v:s.v,t:-s.d}))),['vitória','vitórias'])+
     card('Mais presenças','calendar','var(--steel)',top(ps.map(s=>({p:s.p,v:s.ev,t:s.v}))),['campeonato','campeonatos'])+
     `<div class="card rec" style="--rc:var(--sapphire)"><div class="rech"><span class="recic">${icon('users')}</span><h3>Maiores campeonatos</h3></div>${grandes.map((e,i)=>`<a class="prow" href="#evento-${e.id}" style="color:inherit;text-decoration:none">${medalha(i+1)}<span class="grow">${esc(e.nome)}<br><span class="small muted">${esc(loja(e.loja).curto)} · ${esc(fmtD(e.inicio,{day:'2-digit',month:'2-digit',year:'2-digit'}))}</span></span><b>${e.classificacao.length}</b></a>`).join('')}<p class="small muted" style="margin:6px 0 0">Número de jogadores.</p></div>`)}
@@ -857,7 +869,7 @@ function vComparar(arg){
   if(!A||!B||a===b) return head+`<div class="empty">Escolha dois jogadores diferentes para ver o comparativo.</div>`;
   const res=s=>{const best=s.hist.slice().sort((x,y)=>x.pos-y.pos||y.n-x.n)[0];return {best:best.pos,top:s.hist.reduce((t,h)=>t+h.pos/h.n,0)/s.hist.length}};
   const ra=res(A), rb=res(B);
-  const linhas=[['Campeonatos',A.ev,B.ev,1,v=>v],['Títulos',A.tit,B.tit,1,v=>v],['Pódios',A.pod,B.pod,1,v=>v],['Vitórias',A.v,B.v,1,v=>v],
+  const linhas=[['Campeonatos',A.ev,B.ev,1,v=>v],['Títulos',A.tit,B.tit,1,v=>v],['Topou',A.pod,B.pod,1,v=>v],['Vitórias',A.v,B.v,1,v=>v],
     ['% de vitórias',A.wr,B.wr,1,pct],['Melhor colocação',ra.best,rb.best,-1,v=>v+'º'],['Colocação média (top)',ra.top,rb.top,-1,v=>Math.round(v*100)+'%']];
   const cel=(v,o,dir,f)=>`<td class="n${(dir>0?v>o:v<o)?' w':''}">${f(v)}</td>`;
   const jogos=[];for(const e of evs)e.rodadas.forEach((r,i)=>{for(const m of r.partidas){if(m.bye)continue;if((m.a===a&&m.b===b)||(m.a===b&&m.b===a))jogos.push({e,i,m})}});
@@ -924,15 +936,16 @@ async function cardPodio(id){
   y+=56;g.font=`600 32px ${FX}`;const rec=`${rk[0].v}-${rk[0].d}-${rk[0].e}`+(ink?' · '+(ink.a||deckName(ink.t)):'');
   {const tw=Math.min(g.measureText(rec).width,W-2*pad-90),bw=ink?ink.t.length*40:0,x0=(W-tw-bw)/2;if(ink)bolinhas(ink.t,x0,y-11,15);g.fillStyle=PRATA;g.fillText(cabe(rec,W-2*pad-90),x0+bw,y)}
   y+=46;
-  rk.slice(1,4).forEach((c,i)=>{const h=92,top=y+i*(h+14);
+  const vagas=nPodio(e), blocos=rk.slice(1,Math.min(4,vagas));
+  blocos.forEach((c,i)=>{const h=92,top=y+i*(h+14);
     g.fillStyle='rgba(14,11,43,.72)';g.beginPath();g.roundRect?g.roundRect(pad,top,W-2*pad,h,18):g.rect(pad,top,W-2*pad,h);g.fill();
     g.strokeStyle='rgba(251,171,60,.18)';g.lineWidth=1.5;g.stroke();
     medalhaC(i+2,pad+58,top+h/2,30);
     const ik=inkOf(e,c.p);const dir=W-pad-28;g.fillStyle=PRATA;g.font=`600 30px ${FX}`;const r=`${c.v}-${c.d}-${c.e}`;const rw=g.measureText(r).width;g.fillText(r,dir-rw,top+58);
     if(ik)bolinhas(ik.t,dir-rw-90,top+47,13);
     g.fillStyle=ESTELAR;g.font=`600 38px ${FX}`;g.fillText(cabe(pname(c.p),dir-rw-(ik?110:30)-(pad+118)),pad+118,top+60)});
-  y+=3*106;
-  const resto=rk.slice(4,8);
+  y+=blocos.length*106;
+  const resto=rk.slice(4,vagas);
   if(resto.length){y+=34;const col=(W-2*pad)/2;
     resto.forEach((c,i)=>{const cx=pad+(i%2)*col+18,cy=y+Math.floor(i/2)*48;
       g.fillStyle=OURO;g.font=`400 28px ${FN}`;g.fillText(`${i+5}º`,cx,cy);
